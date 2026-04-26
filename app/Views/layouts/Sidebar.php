@@ -62,6 +62,15 @@ $routeMatches = static function (string $target, string $current): bool {
         return $current === 'dashboard';
     }
 
+    // Prevent "Invoices" and "Recurring Invoices" from both appearing active.
+    if ($target === 'sales/invoices' && ($current === 'sales/invoices/recurring' || str_starts_with($current, 'sales/invoices/recurring/'))) {
+        return false;
+    }
+    // Prevent "Bills" and "Recurring Bills" from both appearing active.
+    if ($target === 'purchase/bills' && ($current === 'purchase/bills/recurring' || str_starts_with($current, 'purchase/bills/recurring/'))) {
+        return false;
+    }
+
     return $current === $target || str_starts_with($current, $target . '/');
 };
 ?>

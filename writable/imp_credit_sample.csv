@@ -1,0 +1,2 @@
+invoice_number,invoice_date,customer_name,reference_number,reason,status,total_amount,balance_due,branch,subject
+CN-00001,2026-03-09,"Zylker Inc",REF-001,"Price correction",open,1200.00,1200.00,"Head Office","Imported credit note sample"

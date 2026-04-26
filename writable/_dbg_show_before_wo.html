@@ -1,0 +1,2378 @@
+<!-- DEBUG-VIEW START 5 APPPATH\Views\sales\invoices\show.php -->
+<!-- DEBUG-VIEW START 4 APPPATH\Views\layouts\main.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script  id="debugbar_loader" data-time="1773080176.456843" src="http://localhost:8080/index.php?debugbar"></script><script  id="debugbar_dynamic_script"></script><style  id="debugbar_dynamic_style"></style><script class="kint-rich-script">"use strict";(()=>{function m(n){if(!(n instanceof Element))throw new Error("Invalid argument to dedupeElement()");let t=n.ownerDocument,e=E(n);for(let s of t.querySelectorAll(e))n!==s&&s.parentNode.removeChild(s)}function d(n){return n instanceof Element?n.ownerDocument.contains(n):!1}function E(n){if(!(n instanceof Element))throw new Error("Invalid argument to buildClassSelector()");return[n.nodeName,...n.classList].join(".")}function f(n){if(!(n instanceof Element))throw new Error("Invalid argument to selectText()");let t=n.ownerDocument,e=t.getSelection(),s=t.createRange();s.selectNodeContents(n),e.removeAllRanges(),e.addRange(s)}function I(n,t){let e;return function(...s){clearTimeout(e),e=setTimeout(function(){n(...s)},t)}}function x(n){if(!(n instanceof Element))throw new Error("Invalid argument to offsetTop()");return n.offsetTop+(n.offsetParent?x(n.offsetParent):0)}var u=class n{static#e=new Set;static toggleSearchBox(t,e){let s=t.querySelector(".kint-search"),i=t.parentNode;if(s)if(s.classList.toggle("kint-show",e)){if(s.focus(),s.select(),!n.#e.has(s)){let r=i.querySelectorAll("dl").length,o=200;r>1e4&&(o=700),s.addEventListener("keyup",I(n.#t.bind(null,s),o)),n.#e.add(s)}n.#t(s)}else i.classList.remove("kint-search-root")}static#t(t){let e=t.closest(".kint-parent")?.parentNode;if(e)if(t.classList.contains("kint-show")&&t.value.length){let s=e.dataset.lastSearch;if(e.classList.add("kint-search-root"),s!==t.value){e.dataset.lastSearch=t.value,e.classList.remove("kint-search-match");for(let i of e.querySelectorAll(".kint-search-match"))i.classList.remove("kint-search-match");n.#s(e,t.value.toUpperCase())}}else e.classList.remove("kint-search-root")}static#s(t,e){let s=t.cloneNode(!0);for(let c of s.querySelectorAll(".access-path"))c.remove();if(!s.textContent.toUpperCase().includes(e))return;t.classList.add("kint-search-match");let i=t.firstElementChild;for(;i&&i.tagName!=="DT";)i=i.nextElementSibling;if(!i)return;let r=a.getChildContainer(i);if(!r)return;let o,l;for(let c of r.children)c.tagName==="DL"?n.#s(c,e):c.tagName==="UL"&&(c.classList.contains("kint-tabs")?o=c.children:c.classList.contains("kint-tab-contents")&&(l=c.children));if(!(!o||o.length!==l?.length))for(let c=o.length;c--;){let k=!1,F=!1;o[c].textContent.toUpperCase().includes(e)&&(k=!0);let O=l[c].cloneNode(!0);for(let v of O.querySelectorAll(".access-path"))v.remove();if(O.textContent.toUpperCase().includes(e)&&(k=!0,F=!0),k&&o[c].classList.add("kint-search-match"),F)for(let v of l[c].children)v.tagName==="DL"&&n.#s(v,e)}}};var g=class{static sort(t,e){let s=t.dataset.kintTableSort,i=parseInt(s)===e?-1:1,r=t.tBodies[0];[...r.rows].sort(function(o,l){o=o.cells[e].textContent.trim().toLocaleLowerCase(),l=l.cells[e].textContent.trim().toLocaleLowerCase();let c=0;return!isNaN(o)&&!isNaN(l)?(o=parseFloat(o),l=parseFloat(l),c=o-l):isNaN(o)&&!isNaN(l)?c=1:isNaN(l)&&!isNaN(o)?c=-1:c=(""+o).localeCompare(""+l),c*i}).forEach(o=>r.appendChild(o)),i<0?t.dataset.kintTableSort=null:t.dataset.kintTableSort=e}};var a=class n{#e;#t;#s;constructor(t){if(!(t instanceof h))throw new Error("Invalid argument to Rich.constructor()");this.#e=t,this.#e.runOnInit(this.#i.bind(this));let e=new q(this,t);new b(this,t.window,e)}#i(){let t=this.#e.window.document;if(d(this.#t)||(this.#t=t.querySelector("style.kint-rich-style")),this.#t&&m(this.#t),t.querySelector(".kint-rich.kint-file")){this.setupFolder(t);let e=this.#s.querySelector("dd.kint-foldout"),s=Array.from(t.querySelectorAll(".kint-rich.kint-file"));for(let i of s)i.parentNode!==e&&e.appendChild(i);this.#s.classList.add("kint-show")}}addToFolder(t){let e=t.closest(".kint-rich");if(!e)throw new Error("Bad addToFolder");let s=this.#e.window.document;if(this.setupFolder(s),this.folder.contains(t))throw new Error("Bad addToFolder");let i=this.#s.querySelector("dd.kint-foldout"),r=t.closest(".kint-parent, .kint-rich"),o=Array.from(e.querySelectorAll(".kint-folder-trigger"));if(e===r||e.querySelectorAll(".kint-rich > dl").length===1){for(let l of o)l.remove();e.classList.add("kint-file"),i.insertBefore(e,i.firstChild)}else{let l=s.createElement("div");l.classList.add("kint-rich"),l.classList.add("kint-file"),l.appendChild(r.closest(".kint-rich > dl"));let c=e.lastElementChild;c.matches(".kint-rich > footer")&&l.appendChild(c.cloneNode(!0));for(let k of o)k.remove();i.insertBefore(l,i.firstChild)}n.toggle(this.#s.querySelector(".kint-parent"),!0)}setupFolder(t){if(this.#s)d(this.#s)||(this.#s=t.querySelector(".kint-rich.kint-folder"));else{let e=t.createElement("template");e.innerHTML='<div class="kint-rich kint-folder"><dl><dt class="kint-parent"><nav></nav>Kint</dt><dd class="kint-foldout"></dd></dl></div>',this.#s=e.content.firstChild,t.body.appendChild(this.#s)}}get folder(){return d(this.#s)||(this.#s=this.#e.window.document.querySelector(".kint-rich.kint-folder")),this.#s&&m(this.#s),this.#s}isFolderOpen(){let t=this.#s?.querySelector("dd.kint-foldout");if(t)return t.previousSibling.classList.contains("kint-show")}static getChildContainer(t){let e=t.nextElementSibling;for(;e&&!e.matches("dd");)e=e.nextElementSibling;return e}static toggle(t,e){let s=n.getChildContainer(t);s&&(e=t.classList.toggle("kint-show",e),n.#n(s,e))}static switchTab(t){t.parentNode.getElementsByClassName("kint-active-tab")[0].classList.remove("kint-active-tab"),t.classList.add("kint-active-tab");let e=t,s=0;for(;e=e.previousElementSibling;)s++;let i=t.parentNode.nextSibling.children;for(let r=i.length;r--;)r===s?(i[r].classList.add("kint-show"),n.#n(i[r],!0)):i[r].classList.remove("kint-show")}static toggleChildren(t,e){let s=n.getChildContainer(t);if(!s)return;e===void 0&&(e=t.classList.contains("kint-show"));let i=Array.from(s.getElementsByClassName("kint-parent"));for(let r of i)r.classList.toggle("kint-show",e)}static toggleAccessPath(t,e){let s=t.querySelector(".access-path");s?.classList.toggle("kint-show",e)&&f(s)}static#n(t,e){if(t.children.length===2&&t.lastElementChild.matches("ul.kint-tab-contents"))for(let s of t.lastElementChild.children)s.matches("li.kint-show")&&(t=s);if(t.children.length===1&&t.firstElementChild.matches("dl")){let s=t.firstElementChild.firstElementChild;s?.classList?.contains("kint-parent")&&n.toggle(s,e)}}},b=class{#e;#t;#s;#i=null;#n=null;#o=0;constructor(t,e,s){this.#e=t,this.#t=s,this.#s=e,this.#s.addEventListener("click",this.#a.bind(this),!0)}#r(){clearTimeout(this.#i),this.#i=setTimeout(this.#l.bind(this),250)}#l(){clearTimeout(this.#i),this.#i=null,this.#n=null,this.#o=0}#c(){let t=this.#n;if(!t.matches(".kint-parent > nav"))return;let e=t.parentNode;if(this.#o===1)a.toggleChildren(e),this.#t.onTreeChanged(),this.#r(),this.#o=2;else if(this.#o===2){this.#l();let s=e.classList.contains("kint-show"),i=this.#e.folder?.querySelector(".kint-parent"),r=Array.from(this.#s.document.getElementsByClassName("kint-parent"));for(let o of r)o!==i&&o.classList.toggle("kint-show",s);this.#t.onTreeChanged(),this.#t.scrollToFocus()}}#a(t){if(this.#o){this.#c();return}let e=t.target;if(!e.closest(".kint-rich"))return;if(e.tagName==="DFN"&&f(e),e.tagName==="TH"){t.ctrlKey||g.sort(e.closest("table"),e.cellIndex);return}if(e.tagName==="LI"&&e.parentNode.className==="kint-tabs"){if(e.className!=="kint-active-tab"){let i=e.closest("dl")?.querySelector(".kint-parent > nav")??e;a.switchTab(e),this.#t.onTreeChanged(),this.#t.setCursor(i)}return}let s=e.closest("dt");if(e.tagName==="NAV")e.parentNode.tagName==="FOOTER"?(this.#t.setCursor(e),e.parentNode.classList.toggle("kint-show")):s?.classList.contains("kint-parent")&&(a.toggle(s),this.#t.onTreeChanged(),this.#t.setCursor(e),this.#r(),this.#o=1,this.#n=e);else if(e.classList.contains("kint-access-path-trigger"))s&&a.toggleAccessPath(s);else if(e.classList.contains("kint-search-trigger"))s?.matches(".kint-rich > dl > dt.kint-parent")&&u.toggleSearchBox(s);else if(e.classList.contains("kint-folder-trigger")){if(s?.matches(".kint-rich > dl > dt.kint-parent"))this.#e.addToFolder(e),this.#t.onTreeChanged(),this.#t.setCursor(s.querySelector("nav")),this.#t.scrollToFocus();else if(e.parentNode.tagName==="FOOTER"){let i=e.closest(".kint-rich").querySelector(".kint-parent > nav, .kint-rich > footer > nav");this.#e.addToFolder(e),this.#t.onTreeChanged(),this.#t.setCursor(i),this.#t.scrollToFocus()}}else e.classList.contains("kint-search")||(e.tagName==="PRE"&&t.detail===3?f(e):e.closest(".kint-source")&&t.detail===3?f(e.closest(".kint-source")):e.classList.contains("access-path")?f(e):e.tagName!=="A"&&s?.classList.contains("kint-parent")&&(a.toggle(s),this.#t.onTreeChanged(),this.#t.setCursor(s.querySelector("nav"))))}},j=65,G=68,A=70,S=72,K=74,D=75,p=76,V=83,P=9,T=13,B=27,L=32,N=37,R=38,C=39,H=40,M=".kint-rich .kint-parent > nav, .kint-rich > footer > nav, .kint-rich .kint-tabs > li:not(.kint-active-tab)",q=class{#e=[];#t=0;#s=!1;#i;#n;constructor(t,e){this.#i=t,this.#n=e.window,this.#n.addEventListener("keydown",this.#c.bind(this),!0),e.runOnInit(this.onTreeChanged.bind(this))}scrollToFocus(){let t=this.#e[this.#t];if(!t)return;let e=this.#i.folder;if(t===e?.querySelector(".kint-parent > nav"))return;let s=x(t);if(this.#i.isFolderOpen()){let i=e.querySelector("dd.kint-foldout");i.scrollTo(0,s-i.clientHeight/2)}else this.#n.scrollTo(0,s-this.#n.innerHeight/2)}onTreeChanged(){let t=this.#e[this.#t];this.#e=[];let e=this.#i.folder,s=e?.querySelector(".kint-parent > nav"),i=this.#n.document;this.#i.isFolderOpen()&&(i=e,this.#e.push(s));let r=Array.from(i.querySelectorAll(M));for(let o of r)o.offsetParent!==null&&o!==s&&this.#e.push(o);if(s&&!this.#i.isFolderOpen()&&this.#e.push(s),this.#e.length===0){this.#s=!1,this.#r();return}t&&this.#e.indexOf(t)!==-1?this.#t=this.#e.indexOf(t):this.#r()}setCursor(t){if(this.#i.isFolderOpen()&&!this.#i.folder.contains(t)||!t.matches(M))return!1;let e=this.#e.indexOf(t);if(e===-1&&(this.onTreeChanged(),e=this.#e.indexOf(t)),e!==-1){if(e!==this.#t)return this.#t=e,this.#r(),!0;this.#e[e]?.classList.remove("kint-weak-focus")}else console.error("setCursor failed to find target in list",t),console.info("Please report this as a bug in Kint at https://github.com/kint-php/kint");return!1}#o(t){if(this.#e.length===0)return this.#t=0,null;for(this.#t+=t;this.#t<0;)this.#t+=this.#e.length;for(;this.#t>=this.#e.length;)this.#t-=this.#e.length;return this.#r(),this.#t}#r(){let t=this.#n.document.querySelector(".kint-focused");t&&(t.classList.remove("kint-focused"),t.classList.remove("kint-weak-focus")),this.#s&&this.#e[this.#t]?.classList.add("kint-focused")}#l(t){let e=t.closest(".kint-rich .kint-parent ~ dd")?.parentNode.querySelector(".kint-parent > nav");e&&(this.setCursor(e),this.scrollToFocus())}#c(t){if(t.keyCode===B&&t.target.matches(".kint-search")){t.target.blur(),this.#s&&this.#r();return}if(t.target!==this.#n.document.body||t.altKey||t.ctrlKey)return;if(t.keyCode===G){if(this.#s)this.#s=!1;else{if(this.#s=!0,this.onTreeChanged(),this.#e.length===0){this.#s=!1;return}this.scrollToFocus()}this.#r(),t.preventDefault();return}else if(t.keyCode===B){this.#s&&(this.#s=!1,this.#r(),t.preventDefault());return}else if(!this.#s)return;t.preventDefault(),d(this.#e[this.#t])||this.onTreeChanged();let e=this.#e[this.#t];if([P,R,D,H,K].includes(t.keyCode)){t.keyCode===P?this.#o(t.shiftKey?-1:1):t.keyCode===R||t.keyCode===D?this.#o(-1):(t.keyCode===H||t.keyCode===K)&&this.#o(1),this.scrollToFocus();return}if(e.tagName==="LI"&&[L,T,C,p,N,S].includes(t.keyCode)){t.keyCode===L||t.keyCode===T?(a.switchTab(e),this.onTreeChanged()):t.keyCode===C||t.keyCode===p?this.#o(1):(t.keyCode===N||t.keyCode===S)&&this.#o(-1),this.scrollToFocus();return}if(e.parentNode.tagName==="FOOTER"&&e.closest(".kint-rich")){if(t.keyCode===L||t.keyCode===T)e.parentNode.classList.toggle("kint-show");else if(t.keyCode===N||t.keyCode===S)if(e.parentNode.classList.contains("kint-show"))e.parentNode.classList.remove("kint-show");else{this.#l(e.closest(".kint-rich"));return}else if(t.keyCode===C||t.keyCode===p)e.parentNode.classList.add("kint-show");else if(t.keyCode===A&&!this.#i.isFolderOpen()&&e.matches(".kint-rich > footer > nav")){let i=e.closest(".kint-rich").querySelector(".kint-parent > nav, .kint-rich > footer > nav");this.#i.addToFolder(e),this.onTreeChanged(),this.setCursor(i),this.scrollToFocus()}return}let s=e.closest(".kint-parent");if(s){if(t.keyCode===j){a.toggleAccessPath(s);return}if(t.keyCode===A){!this.#i.isFolderOpen()&&s.matches(".kint-rich:not(.kint-folder) > dl > .kint-parent")&&(this.#i.addToFolder(e),this.onTreeChanged(),this.setCursor(e),this.scrollToFocus());return}if(t.keyCode===V){let i=s.closest(".kint-rich > dl")?.querySelector(".kint-search")?.closest(".kint-parent");if(i){e.classList.add("kint-weak-focus"),u.toggleSearchBox(i,!0);return}}if(t.keyCode===L||t.keyCode===T){a.toggle(s),this.onTreeChanged();return}if([C,p,N,S].includes(t.keyCode)){let i=s.classList.contains("kint-show");if(t.keyCode===C||t.keyCode===p){i&&a.toggleChildren(s,!0),a.toggle(s,!0),this.onTreeChanged();return}else if(i){a.toggleChildren(s,!1),a.toggle(s,!1),this.onTreeChanged();return}else{this.#l(s);return}}}}};var y=class{#e;#t;constructor(t){if(!(t instanceof h))throw new Error("Invalid argument to Plain.constructor()");this.#e=t.window,t.runOnInit(this.#s.bind(this))}#s(){d(this.#t)||(this.#t=this.#e.document.querySelector("style.kint-plain-style")),this.#t&&m(this.#t)}};var w=class{#e;constructor(t){if(!(t instanceof h))throw new Error("Invalid argument to Microtime.constructor()");this.#e=t.window,t.runOnInit(this.#t.bind(this))}#t(){let t={},e=this.#e.document.querySelectorAll("[data-kint-microtime-group]");for(let s of e){let i=s.querySelector(".kint-microtime-lap");if(!i)continue;let r=s.dataset.kintMicrotimeGroup,o=parseFloat(i.textContent),l=parseFloat(s.querySelector(".kint-microtime-avg").textContent);t[r]??={min:o,max:o,avg:l},t[r].min>o&&(t[r].min=o),t[r].max<o&&(t[r].max=o),t[r].avg=l}for(let s of e){let i=s.querySelector(".kint-microtime-lap");if(!i)continue;let r=parseFloat(i.textContent),o=t[s.dataset.kintMicrotimeGroup];if(s.querySelector(".kint-microtime-avg").textContent=o.avg,!(r===o.min&&r===o.max))if(s.classList.add("kint-microtime-js"),r>o.avg){let l=(r-o.avg)/(o.max-o.avg);i.style.background="hsl("+(40-40*l)+", 100%, 65%)"}else{let l=0;o.avg!==o.min&&(l=(o.avg-r)/(o.avg-o.min)),i.style.background="hsl("+(40+80*l)+", 100%, 65%)"}}}};var U=Symbol(),h=class n{static#e=null;#t;#s=[];#i=new Set;static init(t){return n.#e??=new n(t,U),n.#e.#n(),n.#e.runOnLoad(n.#r),n.#e}get window(){return this.#t}constructor(t,e){if(U!==e)throw new Error("Kint constructor is private. Use Kint.init()");if(!(t instanceof Window))throw new Error("Invalid argument to Kint.init()");this.#t=t,this.runOnInit(this.#o.bind(this)),new y(this),new a(this),new w(this)}runOnLoad(t){if(this.#t.document.readyState==="complete")try{t()}catch{}else this.#t.addEventListener("load",t)}runOnInit(t){this.#s.push(t)}#n(){this.#t.document.currentScript&&(this.#i.add(E(window.document.currentScript)),window.document.currentScript.remove())}#o(){for(let t of this.#i.keys())for(let e of this.#t.document.querySelectorAll(t))e.remove()}static#r(){for(let t of n.#e.#s)t()}};window.Kint||(window.Kint=h);window.Kint.init(window);})();
+</script><style class="kint-rich-style">.kint-rich{--spacing: 4px;--nav-size: 15px;--backdrop-color: rgba(255, 255, 255, 0.9);--main-background: #e0eaef;--secondary-background: #c1d4df;--text-color: #1d1e1e;--variable-name-color: #1d1e1e;--variable-type-color: #0092db;--variable-type-color-hover: #5cb730;--border-color: #b6cedb;--border-color-hover: #0092db;--border: 1px solid var(--border-color);--foldout-max-size: calc(100vh - 100px);--foldout-zindex: 999999;--caret-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 150'><g stroke-width='2' fill='%23FFF'><path d='M1 1h28v28H1zm5 14h18m-9 9V6M1 61h28v28H1zm5 14h18' stroke='%23379'/><path d='M1 31h28v28H1zm5 14h18m-9 9V36M1 91h28v28H1zm5 14h18' stroke='%235A3'/><path d='M1 121h28v28H1zm5 5l18 18m-18 0l18-18' stroke='%23CCC'/></g></svg>");--ap-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g stroke='%23000' fill='transparent'><path d='M2 8h3m3 3v3M8 2v3m3 3h3M3 8' stroke-width='2' stroke-linecap='round'/><circle stroke-width='1.5' r='4.5' cx='8' cy='8'/></g></svg>");--folder-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 2h4l2 2h6v9H2V2h2' stroke-width='2' stroke='%23000' fill='transparent' stroke-linejoin='round'/></svg>");--search-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g stroke='%23000' fill='transparent'><path d='M2 14l3-3' stroke-linecap='round' stroke-width='3'/><circle stroke-width='2' r='5' cx='9' cy='7'/></g></svg>");font-size:13px;overflow-x:auto;white-space:nowrap;background:var(--backdrop-color);direction:ltr;contain:content}.kint-rich.kint-folder{position:fixed;bottom:0;left:0;right:0;z-index:var(--foldout-zindex);width:100%;margin:0;display:block}.kint-rich.kint-folder dd.kint-foldout{max-height:var(--foldout-max-size);padding-right:calc(var(--spacing)*2);overflow-y:scroll;display:none}.kint-rich.kint-folder dd.kint-foldout.kint-show{display:block}.kint-rich::selection{background:var(--border-color-hover);color:var(--text-color)}.kint-rich .kint-focused{box-shadow:0 0 3px 3px var(--variable-type-color-hover)}.kint-rich .kint-focused.kint-weak-focus{box-shadow:0 0 3px 1px color-mix(in srgb, var(--variable-type-color-hover) 50%, transparent)}.kint-rich,.kint-rich::before,.kint-rich::after,.kint-rich *,.kint-rich *::before,.kint-rich *::after{box-sizing:border-box;border-radius:0;color:var(--text-color);float:none !important;font-family:Consolas,Menlo,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New,monospace,serif;line-height:15px;margin:0;padding:0;text-align:left}.kint-rich{margin:calc(var(--spacing)*2) 0}.kint-rich dt,.kint-rich dl{width:auto}.kint-rich dt,.kint-rich div.access-path{background:var(--main-background);border:var(--border);color:var(--text-color);display:block;font-weight:bold;list-style:none outside none;overflow:auto;padding:var(--spacing)}.kint-rich dt:hover,.kint-rich div.access-path:hover{border-color:var(--border-color-hover)}.kint-rich>dl dl{padding:0 0 0 calc(var(--spacing)*3)}.kint-rich dt.kint-parent>nav,.kint-rich>footer>nav{background:var(--caret-image) no-repeat scroll 0 0/var(--nav-size) 75px rgba(0,0,0,0);cursor:pointer;display:inline-block;height:var(--nav-size);width:var(--nav-size);margin-right:3px;vertical-align:middle}.kint-rich dt.kint-parent:hover>nav,.kint-rich>footer>nav:hover{background-position:0 25%}.kint-rich dt.kint-parent.kint-show>nav,.kint-rich>footer.kint-show>nav{background-position:0 50%}.kint-rich dt.kint-parent.kint-show:hover>nav,.kint-rich>footer.kint-show>nav:hover{background-position:0 75%}.kint-rich dt.kint-parent.kint-locked>nav{background-position:0 100%}.kint-rich dt.kint-parent+dd{display:none;border-left:1px dashed var(--border-color);contain:strict}.kint-rich dt.kint-parent.kint-show+dd{display:block;contain:content}.kint-rich var,.kint-rich var a{color:var(--variable-type-color);font-style:normal}.kint-rich dt:hover var,.kint-rich dt:hover var a{color:var(--variable-type-color-hover)}.kint-rich dfn{font-style:normal;font-family:monospace;color:var(--variable-name-color)}.kint-rich pre{color:var(--text-color);margin:0 0 0 calc(var(--spacing)*3);padding:5px;overflow-y:hidden;border-top:0;border:var(--border);background:var(--main-background);display:block;word-break:normal}.kint-rich .kint-access-path-trigger,.kint-rich .kint-folder-trigger,.kint-rich .kint-search-trigger{background:color-mix(in srgb, var(--text-color) 80%, transparent);border-radius:3px;padding:2px;height:var(--nav-size);width:var(--nav-size);font-size:var(--nav-size);margin-left:5px;font-weight:bold;text-align:center;line-height:1;float:right !important;cursor:pointer;position:relative;overflow:hidden}.kint-rich .kint-access-path-trigger::before,.kint-rich .kint-folder-trigger::before,.kint-rich .kint-search-trigger::before{display:block;content:"";width:100%;height:100%;background:var(--main-background);mask:center/contain no-repeat alpha}.kint-rich .kint-access-path-trigger:hover,.kint-rich .kint-folder-trigger:hover,.kint-rich .kint-search-trigger:hover{background:var(--main-background)}.kint-rich .kint-access-path-trigger:hover::before,.kint-rich .kint-folder-trigger:hover::before,.kint-rich .kint-search-trigger:hover::before{background:var(--text-color)}.kint-rich .kint-access-path-trigger::before{mask-image:var(--ap-image)}.kint-rich .kint-folder-trigger::before{mask-image:var(--folder-image)}.kint-rich .kint-search-trigger::before{mask-image:var(--search-image)}.kint-rich input.kint-search{display:none;border:var(--border);border-top-width:0;border-bottom-width:0;padding:var(--spacing);float:right !important;margin:calc(var(--spacing)*-1) 0;color:var(--variable-name-color);background:var(--secondary-background);height:calc(var(--nav-size) + var(--spacing)*2);width:calc(var(--nav-size)*10);position:relative;z-index:100}.kint-rich input.kint-search.kint-show{display:block}.kint-rich .kint-search-root ul.kint-tabs>li:not(.kint-search-match){background:var(--secondary-background);filter:saturate(0);opacity:.5}.kint-rich .kint-search-root dl:not(.kint-search-match){opacity:.5}.kint-rich .kint-search-root dl:not(.kint-search-match)>dt{background:var(--main-background);filter:saturate(0)}.kint-rich .kint-search-root dl:not(.kint-search-match) dl,.kint-rich .kint-search-root dl:not(.kint-search-match) ul.kint-tabs>li:not(.kint-search-match){opacity:1}.kint-rich div.access-path{background:var(--secondary-background);display:none;margin-top:5px;padding:4px;white-space:pre}.kint-rich div.access-path.kint-show{display:block}.kint-rich footer{padding:0 3px 3px;font-size:9px;background:rgba(0,0,0,0)}.kint-rich footer>.kint-folder-trigger{background:rgba(0,0,0,0)}.kint-rich footer>.kint-folder-trigger::before{background:var(--text-color)}.kint-rich footer nav{height:10px;width:10px;background-size:10px 50px}.kint-rich footer>ol{display:none;margin-left:32px}.kint-rich footer.kint-show>ol{display:block}.kint-rich a{color:var(--text-color);text-shadow:none;text-decoration:underline}.kint-rich a:hover{color:var(--variable-name-color);border-bottom:1px dotted var(--variable-name-color)}.kint-rich ul{list-style:none;padding-left:calc(var(--spacing)*3)}.kint-rich ul:not(.kint-tabs) li{border-left:1px dashed var(--border-color)}.kint-rich ul:not(.kint-tabs) li>dl{border-left:none}.kint-rich ul.kint-tabs{margin:0 0 0 calc(var(--spacing)*3);padding-left:0;background:var(--main-background);border:var(--border);border-top:0}.kint-rich ul.kint-tabs>li{background:var(--secondary-background);border:var(--border);cursor:pointer;display:inline-block;height:calc(var(--spacing)*6);margin:calc(var(--spacing)/2);padding:0 calc(2px + var(--spacing)*2.5);vertical-align:top}.kint-rich ul.kint-tabs>li:hover,.kint-rich ul.kint-tabs>li.kint-active-tab:hover{border-color:var(--border-color-hover);color:var(--variable-type-color-hover)}.kint-rich ul.kint-tabs>li.kint-active-tab{background:var(--main-background);border-top:0;margin-top:-1px;height:27px;line-height:24px}.kint-rich ul.kint-tabs>li:not(.kint-active-tab){line-height:calc(var(--spacing)*5)}.kint-rich ul.kint-tabs li+li{margin-left:0}.kint-rich ul.kint-tab-contents>li{display:none;contain:strict}.kint-rich ul.kint-tab-contents>li.kint-show{display:block;contain:content}.kint-rich dt:hover+dd>ul>li.kint-active-tab{border-color:var(--border-color-hover);color:var(--variable-type-color-hover)}.kint-rich dt>.kint-color-preview{width:var(--nav-size);height:var(--nav-size);display:inline-block;vertical-align:middle;margin-left:10px;border:var(--border);background-color:#ccc;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path fill="%23FFF" d="M0 0h1v2h1V1H0z"/></svg>');background-size:min(20px,100%)}.kint-rich dt>.kint-color-preview:hover{border-color:var(--border-color-hover)}.kint-rich dt>.kint-color-preview>div{width:100%;height:100%}.kint-rich table{border-collapse:collapse;empty-cells:show;border-spacing:0}.kint-rich table *{font-size:12px}.kint-rich table dt{background:none;padding:calc(var(--spacing)/2)}.kint-rich table dt .kint-parent{min-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kint-rich table td,.kint-rich table th{border:var(--border);padding:calc(var(--spacing)/2);vertical-align:center}.kint-rich table th{cursor:alias}.kint-rich table td:first-child,.kint-rich table th{font-weight:bold;background:var(--secondary-background);color:var(--variable-name-color)}.kint-rich table td{background:var(--main-background);white-space:pre}.kint-rich table td>dl{padding:0}.kint-rich table pre{border-top:0;border-right:0}.kint-rich table thead th:first-child{background:none;border:0}.kint-rich table tr:hover>td{box-shadow:0 0 1px 0 var(--border-color-hover) inset}.kint-rich table tr:hover var{color:var(--variable-type-color-hover)}.kint-rich table ul.kint-tabs li.kint-active-tab{height:20px;line-height:17px}.kint-rich pre.kint-source{margin-left:-1px}.kint-rich pre.kint-source[data-kint-filename]:before{display:block;content:attr(data-kint-filename);margin-bottom:var(--spacing);padding-bottom:var(--spacing);border-bottom:1px solid var(--secondary-background)}.kint-rich pre.kint-source>div:before{display:inline-block;content:counter(kint-l);counter-increment:kint-l;border-right:1px solid var(--border-color-hover);padding-right:calc(var(--spacing)*2);margin-right:calc(var(--spacing)*2)}.kint-rich pre.kint-source>div.kint-highlight{background:var(--secondary-background)}.kint-rich .kint-microtime-js .kint-microtime-lap{text-shadow:-1px 0 var(--border-color-hover),0 1px var(--border-color-hover),1px 0 var(--border-color-hover),0 -1px var(--border-color-hover);color:var(--main-background);font-weight:bold}.kint-rich{--main-background: #f8f8f8;--secondary-background: #f8f8f8;--variable-type-color: #06f;--variable-type-color-hover: #f00;--border-color: #d7d7d7;--border-color-hover: #aaa;--alternative-background: #fff;--highlight-color: #cfc;--caret-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 150'><path d='M6 7h18l-9 15zm0 30h18l-9 15zm0 45h18l-9-15zm0 30h18l-9-15zm0 12l18 18m-18 0l18-18' fill='%23555'/><path d='M6 126l18 18m-18 0l18-18' stroke-width='2' stroke='%23555'/></svg>")}.kint-rich .kint-focused{box-shadow:0 0 3px 2px var(--variable-type-color-hover)}.kint-rich dt{font-weight:normal}.kint-rich dt.kint-parent{margin-top:4px}.kint-rich dl dl{margin-top:4px;padding-left:25px;border-left:none}.kint-rich>dl>dt{background:var(--secondary-background)}.kint-rich ul{margin:0;padding-left:0}.kint-rich ul:not(.kint-tabs)>li{border-left:0}.kint-rich ul.kint-tabs{background:var(--secondary-background);border:var(--border);border-width:0 1px 1px 1px;padding:4px 0 0 12px;margin-left:-1px;margin-top:-1px}.kint-rich ul.kint-tabs li,.kint-rich ul.kint-tabs li+li{margin:0 0 0 4px}.kint-rich ul.kint-tabs li{border-bottom-width:0;height:calc(var(--spacing)*6 + 1px)}.kint-rich ul.kint-tabs li:first-child{margin-left:0}.kint-rich ul.kint-tabs li.kint-active-tab{border-top:var(--border);background:var(--alternative-background);font-weight:bold;padding-top:0;border-bottom:1px solid var(--alternative-background) !important;margin-bottom:-1px}.kint-rich ul.kint-tabs li.kint-active-tab:hover{border-bottom:1px solid var(--alternative-background)}.kint-rich ul>li>pre{border:var(--border)}.kint-rich dt:hover+dd>ul{border-color:var(--border-color-hover)}.kint-rich pre{background:var(--alternative-background);margin-top:4px;margin-left:25px}.kint-rich .kint-source{margin-left:-1px}.kint-rich .kint-source .kint-highlight{background:var(--highlight-color)}.kint-rich .kint-parent.kint-show>.kint-search{border-bottom-width:1px}.kint-rich table td{background:var(--alternative-background)}.kint-rich table td>dl{padding:0;margin:0}.kint-rich table td>dl>dt.kint-parent{margin:0}.kint-rich table td:first-child,.kint-rich table td,.kint-rich table th{padding:2px 4px}.kint-rich table dd,.kint-rich table dt{background:var(--alternative-background)}.kint-rich table tr:hover>td{box-shadow:none;background:var(--highlight-color)}
+</style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Invoice #MTPL-25-26-006</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-ENjdO4Dr2bkBIFxQpeoYz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+        /* Safe area for notched phones */
+        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    </style>
+</head>
+<body class="bg-gray-50 h-screen overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
+        <!-- SIDEBAR — hidden on mobile, visible md+ -->
+        <div class="hidden md:block">
+            <!-- DEBUG-VIEW START 1 APPPATH\Views\layouts\Sidebar.php -->
+
+<aside
+    id="app-sidebar"
+    data-sidebar
+    data-collapsed="0"
+    data-toggle-url="http://localhost:8080/index.php/sidebar/toggle"
+    class="fixed md:relative top-0 left-0 h-screen flex flex-col z-50 bg-slate-900 text-slate-300 border-r border-slate-800 transition-all duration-300 ease-in-out -translate-x-full md:translate-x-0 w-[210px]"
+>
+    <div class="flex items-center gap-2 h-11 px-3 shrink-0 border-b border-slate-800">
+        <button
+            id="sidebar-toggle"
+            type="button"
+            data-sidebar-toggle
+            class="inline-flex items-center justify-center h-7 w-7 rounded-md text-slate-300 hover:bg-slate-800 shrink-0"
+            aria-label="Toggle sidebar"
+        >
+            <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+        <div id="sidebar-logo-container" class="flex items-center gap-2 overflow-hidden ">
+            <img
+                src="https://img1.wsimg.com/private_label/521179/desktopLogo.89ae7a2ada5efa4f2255bf1b101fe41b.png"
+                alt="Company Logo"
+                class="h-6 w-auto object-contain"
+            >
+        </div>
+    </div>
+
+    <div id="sidebar-scroll-container" class="flex-1 overflow-y-auto max-h-[calc(100vh-100px)] scrollbar-hide">
+        <div class="py-1 space-y-0">
+                            <div class="px-1">
+                    <div class="space-y-0">
+                                                    
+                            <div class="mb-0.5">
+                                <div class="nav-collapsed hidden">
+                                    <div class="relative group">
+                                        <button
+                                            type="button"
+                                            class="w-full h-8 flex items-center justify-center rounded-md transition-all font-medium text-slate-500 hover:bg-slate-800/60 hover:text-slate-100"
+                                        >
+                                            <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+                                        </button>
+
+                                        <div class="absolute left-full top-0 ml-2 z-50 opacity-0 invisible translate-x-2 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 transition-all duration-200 ease-out pointer-events-none group-hover:pointer-events-auto">
+                                            <div class="min-w-[200px] bg-slate-900 border border-slate-800 rounded-lg shadow-2xl text-xs">
+                                                <div class="px-3 py-2 font-semibold text-slate-100 border-b border-slate-800 bg-slate-800/70 rounded-t-lg">
+                                                    Dashboard                                                </div>
+                                                <div class="py-1">
+                                                                                                            <a
+                                                            href="http://localhost:8080/index.php/dashboard"
+                                                            class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                        >
+                                                            Open Dashboard                                                        </a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="nav-expanded ">
+                                                                            <a
+                                            href="http://localhost:8080/index.php/dashboard"
+                                            class="w-full flex items-center justify-between gap-2 px-2 py-1.5 text-xs font-medium rounded-md transition-all group text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                        >
+                                            <span class="flex items-center gap-2 min-w-0">
+                                                <i data-lucide="layout-dashboard" class="h-4 w-4 shrink-0 text-slate-500 group-hover:text-slate-200"></i>
+                                                <span class="truncate">Dashboard</span>
+                                            </span>
+                                            <i class="h-3.5 w-3.5 shrink-0 opacity-0"></i>
+                                        </a>
+                                                                    </div>
+                            </div>
+                                            </div>
+                </div>
+                            <div class="px-1">
+                    <div class="space-y-0">
+                                                    
+                            <div class="mb-0.5">
+                                <div class="nav-collapsed hidden">
+                                    <div class="relative group">
+                                        <button
+                                            type="button"
+                                            class="w-full h-8 flex items-center justify-center rounded-md transition-all font-medium text-slate-500 hover:bg-slate-800/60 hover:text-slate-100"
+                                        >
+                                            <i data-lucide="ticket" class="h-4 w-4"></i>
+                                        </button>
+
+                                        <div class="absolute left-full top-0 ml-2 z-50 opacity-0 invisible translate-x-2 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 transition-all duration-200 ease-out pointer-events-none group-hover:pointer-events-auto">
+                                            <div class="min-w-[200px] bg-slate-900 border border-slate-800 rounded-lg shadow-2xl text-xs">
+                                                <div class="px-3 py-2 font-semibold text-slate-100 border-b border-slate-800 bg-slate-800/70 rounded-t-lg">
+                                                    All Tickets                                                </div>
+                                                <div class="py-1">
+                                                                                                            <a
+                                                            href="http://localhost:8080/index.php/tickets"
+                                                            class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                        >
+                                                            Open All Tickets                                                        </a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="nav-expanded ">
+                                                                            <a
+                                            href="http://localhost:8080/index.php/tickets"
+                                            class="w-full flex items-center justify-between gap-2 px-2 py-1.5 text-xs font-medium rounded-md transition-all group text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                        >
+                                            <span class="flex items-center gap-2 min-w-0">
+                                                <i data-lucide="ticket" class="h-4 w-4 shrink-0 text-slate-500 group-hover:text-slate-200"></i>
+                                                <span class="truncate">All Tickets</span>
+                                            </span>
+                                            <i class="h-3.5 w-3.5 shrink-0 opacity-0"></i>
+                                        </a>
+                                                                    </div>
+                            </div>
+                                            </div>
+                </div>
+                            <div class="px-1">
+                    <div class="space-y-0">
+                                                    
+                            <div class="mb-0.5">
+                                <div class="nav-collapsed hidden">
+                                    <div class="relative group">
+                                        <button
+                                            type="button"
+                                            class="w-full h-8 flex items-center justify-center rounded-md transition-all font-medium text-slate-500 hover:bg-slate-800/60 hover:text-slate-100"
+                                        >
+                                            <i data-lucide="wrench" class="h-4 w-4"></i>
+                                        </button>
+
+                                        <div class="absolute left-full top-0 ml-2 z-50 opacity-0 invisible translate-x-2 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 transition-all duration-200 ease-out pointer-events-none group-hover:pointer-events-auto">
+                                            <div class="min-w-[200px] bg-slate-900 border border-slate-800 rounded-lg shadow-2xl text-xs">
+                                                <div class="px-3 py-2 font-semibold text-slate-100 border-b border-slate-800 bg-slate-800/70 rounded-t-lg">
+                                                    Repairing                                                </div>
+                                                <div class="py-1">
+                                                                                                                                                                                                                                    <a
+                                                                href="http://localhost:8080/index.php/repairing/analytics"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Analytics                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/repairing/financial"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Financial                                                            </a>
+                                                                                                                                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="nav-expanded ">
+                                                                            <div data-sidebar-module>
+                                            <button
+                                                type="button"
+                                                class="module-toggle w-full flex items-center justify-between gap-2 px-2 py-1.5 text-xs font-medium rounded-md transition-all group text-slate-400 hover:text-slate-100 hover:bg-slate-800/40"
+                                                data-module-toggle
+                                                aria-expanded="false"
+                                            >
+                                                <span class="flex items-center gap-2 min-w-0">
+                                                    <i data-lucide="wrench" class="h-4 w-4 shrink-0 text-slate-500 group-hover:text-slate-200"></i>
+                                                    <span class="truncate">Repairing</span>
+                                                </span>
+                                                <i
+                                                    data-lucide="chevron-right"
+                                                    data-sidebar-chevron
+                                                    class="h-3.5 w-3.5 shrink-0 transition-transform duration-200  text-slate-500 group-hover:text-slate-200"
+                                                ></i>
+                                            </button>
+
+                                            <div class="submenu-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+                                                <div class="pl-8 py-1 space-y-0.5 border-l border-slate-800 ml-4">
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/repairing/analytics"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Analytics                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/repairing/financial"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Financial                                                        </a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                                                    </div>
+                            </div>
+                                            </div>
+                </div>
+                            <div class="px-1">
+                    <div class="space-y-0">
+                                                    
+                            <div class="mb-0.5">
+                                <div class="nav-collapsed hidden">
+                                    <div class="relative group">
+                                        <button
+                                            type="button"
+                                            class="w-full h-8 flex items-center justify-center rounded-md transition-all font-medium text-slate-500 hover:bg-slate-800/60 hover:text-slate-100"
+                                        >
+                                            <i data-lucide="boxes" class="h-4 w-4"></i>
+                                        </button>
+
+                                        <div class="absolute left-full top-0 ml-2 z-50 opacity-0 invisible translate-x-2 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 transition-all duration-200 ease-out pointer-events-none group-hover:pointer-events-auto">
+                                            <div class="min-w-[200px] bg-slate-900 border border-slate-800 rounded-lg shadow-2xl text-xs">
+                                                <div class="px-3 py-2 font-semibold text-slate-100 border-b border-slate-800 bg-slate-800/70 rounded-t-lg">
+                                                    Inventory                                                </div>
+                                                <div class="py-1">
+                                                                                                                                                                                                                                    <a
+                                                                href="http://localhost:8080/index.php/inventory/items"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Items                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/inventory/adjustments"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Inventory Adjustments                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/inventory/price-lists"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Price Lists                                                            </a>
+                                                                                                                                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="nav-expanded ">
+                                                                            <div data-sidebar-module>
+                                            <button
+                                                type="button"
+                                                class="module-toggle w-full flex items-center justify-between gap-2 px-2 py-1.5 text-xs font-medium rounded-md transition-all group text-slate-400 hover:text-slate-100 hover:bg-slate-800/40"
+                                                data-module-toggle
+                                                aria-expanded="false"
+                                            >
+                                                <span class="flex items-center gap-2 min-w-0">
+                                                    <i data-lucide="boxes" class="h-4 w-4 shrink-0 text-slate-500 group-hover:text-slate-200"></i>
+                                                    <span class="truncate">Inventory</span>
+                                                </span>
+                                                <i
+                                                    data-lucide="chevron-right"
+                                                    data-sidebar-chevron
+                                                    class="h-3.5 w-3.5 shrink-0 transition-transform duration-200  text-slate-500 group-hover:text-slate-200"
+                                                ></i>
+                                            </button>
+
+                                            <div class="submenu-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+                                                <div class="pl-8 py-1 space-y-0.5 border-l border-slate-800 ml-4">
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/inventory/items"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Items                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/inventory/adjustments"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Inventory Adjustments                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/inventory/price-lists"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Price Lists                                                        </a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                                                    </div>
+                            </div>
+                                            </div>
+                </div>
+                            <div class="px-1">
+                    <div class="space-y-0">
+                                                    
+                            <div class="mb-0.5">
+                                <div class="nav-collapsed hidden">
+                                    <div class="relative group">
+                                        <button
+                                            type="button"
+                                            class="w-full h-8 flex items-center justify-center rounded-md transition-all font-medium bg-white text-black font-semibold"
+                                        >
+                                            <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                                        </button>
+
+                                        <div class="absolute left-full top-0 ml-2 z-50 opacity-0 invisible translate-x-2 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 transition-all duration-200 ease-out pointer-events-none group-hover:pointer-events-auto">
+                                            <div class="min-w-[200px] bg-slate-900 border border-slate-800 rounded-lg shadow-2xl text-xs">
+                                                <div class="px-3 py-2 font-semibold text-slate-100 border-b border-slate-800 bg-slate-800/70 rounded-t-lg">
+                                                    Sales                                                </div>
+                                                <div class="py-1">
+                                                                                                                                                                                                                                    <a
+                                                                href="http://localhost:8080/index.php/sales/dashboard"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Dashboard                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/customers"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Customers                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/items"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Items                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/quotes"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Quotations                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/orders"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Sales Orders                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/invoices"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium text-black bg-white font-semibold"
+                                                            >
+                                                                Invoices                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/invoices/recurring"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Recurring Invoices                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/credit-notes"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Credit Notes                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/payments"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                Payments                                                            </a>
+                                                                                                                                                                                <a
+                                                                href="http://localhost:8080/index.php/sales/reports/gst"
+                                                                class="block px-3 py-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors font-medium "
+                                                            >
+                                                                GST Reports                                                            </a>
+                                                                                                                                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="nav-expanded ">
+                                                                            <div data-sidebar-module>
+                                            <button
+                                                type="button"
+                                                class="module-toggle w-full flex items-center justify-between gap-2 px-2 py-1.5 text-xs font-medium rounded-md transition-all group text-slate-100 bg-slate-800/60"
+                                                data-module-toggle
+                                                aria-expanded="true"
+                                            >
+                                                <span class="flex items-center gap-2 min-w-0">
+                                                    <i data-lucide="shopping-cart" class="h-4 w-4 shrink-0 text-slate-200"></i>
+                                                    <span class="truncate">Sales</span>
+                                                </span>
+                                                <i
+                                                    data-lucide="chevron-right"
+                                                    data-sidebar-chevron
+                                                    class="h-3.5 w-3.5 shrink-0 transition-transform duration-200 rotate-90 text-slate-200"
+                                                ></i>
+                                            </button>
+
+                                            <div class="submenu-container overflow-hidden transition-all duration-300 ease-in-out max-h-[500px] opacity-100">
+                                                <div class="pl-8 py-1 space-y-0.5 border-l border-slate-800 ml-4">
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/dashboard"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Dashboard                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/customers"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Customers                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/items"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Items                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/quotes"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Quotations                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/orders"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Sales Orders                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/invoices"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate bg-white text-black font-semibold active"
+                                                        >
+                                                            Invoices                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/invoices/recurring"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Recurring Invoices                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/credit-notes"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Credit Notes                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/payments"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            Payments                                                        </a>
+                                                                                                                                                                    <a
+                                                            href="http://localhost:8080/index.php/sales/reports/gst"
+                                                            class="block px-2 py-1.5 text-xs font-medium rounded-md transition-colors truncate text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                                                        >
+                                                            GST Reports                                                        </a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                                                    </div>
+                            </div>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+
+    <div class="p-2 border-t border-slate-800 mt-auto">
+        <div class="profile-collapsed hidden">
+            <button type="button" class="w-full flex justify-center p-2 hover:bg-slate-800 rounded-md">
+                <i data-lucide="user" class="h-4 w-4"></i>
+            </button>
+        </div>
+
+        <div class="profile-expanded ">
+            <div class="flex items-center gap-3 p-2 rounded-md hover:bg-slate-800 cursor-pointer">
+                <div class="h-8 w-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 font-bold text-xs">JD</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-xs font-bold truncate text-slate-100">John Doe</p>
+                    <p class="text-[10px] text-slate-500 truncate">Store Manager</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- DEBUG-VIEW ENDED 1 APPPATH\Views\layouts\Sidebar.php -->
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col h-full overflow-hidden min-w-0">
+            <!-- TOPBAR -->
+            <!-- DEBUG-VIEW START 2 APPPATH\Views\layouts\topbar.php -->
+<header class="h-14 border-b border-gray-100 flex items-center justify-between px-4 md:px-8 bg-white sticky top-0 z-30 dark:bg-slate-900 dark:border-slate-800 dark:text-white">
+    <div class="flex items-center gap-3 flex-1">
+        <!-- Mobile: page title area (left) + search icon -->
+        <button class="md:hidden flex items-center justify-center h-9 w-9 rounded-lg hover:bg-gray-50 text-gray-500 dark:text-gray-400 dark:hover:bg-slate-800">
+            <i data-lucide="search" class="h-4 w-4"></i>
+        </button>
+
+        <!-- Search — desktop only -->
+        <div class="relative w-full max-w-md hidden md:block">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"></i>
+            <input type="text" placeholder="Search inventory, tickets, customers…" 
+                   class="h-9 pl-10 pr-3 text-xs w-full bg-gray-100/40 border border-gray-200 rounded-md transition-all focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 hover:bg-gray-100/60 dark:bg-slate-800/50 dark:border-slate-700 dark:text-white dark:focus:bg-slate-900">
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2 md:gap-4">
+        <!-- Fullscreen -->
+        <button id="fullscreen-btn" class="hidden sm:flex items-center justify-center h-9 w-9 rounded-lg hover:bg-gray-50 text-gray-500 dark:text-gray-400 dark:hover:bg-slate-800" title="Full Screen">
+            <i data-lucide="maximize-2" class="h-4 w-4"></i>
+        </button>
+
+        <!-- Settings -->
+        <button class="flex items-center justify-center h-9 w-9 rounded-lg hover:bg-gray-50 text-gray-500 dark:text-gray-400 dark:hover:bg-slate-800">
+            <i data-lucide="settings" class="h-4 w-4"></i>
+        </button>
+
+        <!-- Notifications -->
+        <button class="relative flex items-center justify-center h-9 w-9 rounded-lg hover:bg-gray-50 text-gray-500 dark:text-gray-400 dark:hover:bg-slate-800">
+            <i data-lucide="bell" class="h-4 w-4"></i>
+            <span class="absolute -top-1 -right-1 w-3 h-3 bg-blue-600 rounded-full border-2 border-white dark:border-slate-900"></span>
+        </button>
+
+        <div class="h-6 w-px bg-gray-100 mx-1 hidden sm:block dark:bg-slate-700"></div>
+
+        <!-- Profile Dropdown -->
+        <div class="relative">
+            <button id="profile-dropdown-btn" class="flex items-center gap-2.5 px-1.5 py-1 h-auto rounded-lg hover:bg-gray-50 transition-all border border-transparent hover:border-gray-100 dark:hover:bg-slate-800 dark:hover:border-slate-700">
+                <div class="h-8 w-8 rounded-full overflow-hidden border border-gray-100 dark:border-slate-700">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop" alt="User" class="h-full w-full object-cover">
+                </div>
+                <div class="text-left hidden lg:block">
+                    <p class="text-xs font-bold text-gray-900 leading-none dark:text-white">John Doe</p>
+                    <p class="text-[10px] text-gray-400 mt-1 font-medium tracking-tight">Store Manager</p>
+                </div>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 hidden sm:block"></i>
+            </button>
+            
+            <div id="profile-dropdown-menu" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-gray-100 shadow-lg p-1 z-50 dark:bg-slate-900 dark:border-slate-800">
+                <div class="px-3 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">My Account</div>
+                <div class="h-px bg-gray-50 my-1 dark:bg-slate-800"></div>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 text-xs hover:bg-blue-50 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-slate-800">
+                    <i data-lucide="user" class="h-3.5 w-3.5"></i>
+                    <span class="font-semibold">Profile</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 text-xs hover:bg-blue-50 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-slate-800">
+                    <i data-lucide="settings" class="h-3.5 w-3.5"></i>
+                    <span class="font-semibold">Settings</span>
+                </a>
+                <div class="h-px bg-gray-50 my-1 dark:bg-slate-800"></div>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-rose-600 text-xs hover:bg-rose-50 hover:text-rose-700 dark:text-rose-400 dark:hover:bg-slate-800">
+                    <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+                    <span class="font-semibold">Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- DEBUG-VIEW ENDED 2 APPPATH\Views\layouts\topbar.php -->
+
+            <!-- PAGE CONTENT — extra bottom padding on mobile for bottom nav -->
+            <main class="flex-1 overflow-auto p-3 sm:p-4 md:p-6 min-w-0 pb-20 md:pb-6">
+                
+
+<div class="inv-detail-page">
+  <div class="inv-detail-shell">
+    <aside class="inv-detail-left">
+      <div class="inv-left-head">
+        <div class="inv-left-title-wrap">
+          <button type="button" id="inv_left_title_btn" class="inv-left-title-btn" aria-haspopup="true" aria-expanded="false">
+            <span>All Invoices</span>
+            <span class="inv-left-caret">&#9662;</span>
+          </button>
+          <div id="inv_left_title_menu" class="inv-left-title-menu hidden">
+                                      <a href="http://localhost:8080/index.php/sales/invoices/8" class="inv-left-title-item active">
+                All Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=draft" class="inv-left-title-item ">
+                Draft Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=locked" class="inv-left-title-item ">
+                Locked Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=pending_approval" class="inv-left-title-item ">
+                Invoices Pending Approval              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=approved" class="inv-left-title-item ">
+                Approved Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=customer_viewed" class="inv-left-title-item ">
+                Customer Viewed Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=partially_paid" class="inv-left-title-item ">
+                Partially Paid Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=unpaid" class="inv-left-title-item ">
+                Unpaid Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=overdue" class="inv-left-title-item ">
+                Overdue Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=payment_initiated" class="inv-left-title-item ">
+                Payment Initiated Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=paid" class="inv-left-title-item ">
+                Paid Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=void" class="inv-left-title-item ">
+                Void Invoices              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=debit_note" class="inv-left-title-item ">
+                Debit Note              </a>
+                          <a href="http://localhost:8080/index.php/sales/invoices/8?status=write_off" class="inv-left-title-item ">
+                Written Off Invoices              </a>
+                                      <div class="inv-left-menu-divider"></div>
+              <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;debit-notes" class="inv-left-title-item">Debit Notes</a>
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;recurring" class="inv-left-title-item">Recurring Invoices</a>
+                                  </div>
+        </div>
+
+        <div class="inv-left-actions">
+          <div class="inv-new-wrap">
+                          <button type="button" id="inv_new_btn" class="inv-btn-new-split" aria-haspopup="true" aria-expanded="false">
+                <span>+ New</span>
+                <span class="inv-new-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div id="inv_new_menu" class="inv-new-menu hidden">
+                <a href="http://localhost:8080/index.php/sales/invoices/new" class="inv-new-menu-item">New Invoice</a>
+                <a href="http://localhost:8080/index.php/sales/invoices/recurring/new" class="inv-new-menu-item">New Recurring Invoice</a>
+                <a href="http://localhost:8080/index.php/sales/credit-notes/new" class="inv-new-menu-item">New Credit Note</a>
+                <a href="http://localhost:8080/index.php/sales/debit-notes/new" class="inv-new-menu-item">New Debit Note</a>
+              </div>
+                      </div>
+          <div class="inv-left-menu-wrap">
+            <button type="button" id="inv_left_menu_btn" class="inv-left-icon-btn" aria-label="Invoice options">
+              <span class="inv-kebab-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <div id="inv_left_menu" class="inv-left-menu hidden">
+              <div class="inv-left-menu-row">
+                <button type="button" class="inv-left-menu-item inv-left-menu-trigger" data-submenu-target="sort">
+                  <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#8597;</span><span>Sort by</span></span>
+                  <span class="inv-submenu-caret" aria-hidden="true">&#8250;</span>
+                </button>
+                <div class="inv-left-submenu" data-submenu="sort">
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;created_time&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Created Time</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;last_modified_time&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Last Modified Time</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;date&amp;sort_dir&#x3D;asc" class="inv-left-submenu-item active">
+                      <span>Date</span>
+                                              <span class="inv-glyph" aria-hidden="true">&#8595;</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;invoice_number&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Invoice#</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;order_number&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Order Number</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;customer_name&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Customer Name</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;due_date&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Due Date</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;amount&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Invoice Amount</span>
+                                          </a>
+                                                          <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x3F;sort_by&#x3D;balance_due&amp;sort_dir&#x3D;desc" class="inv-left-submenu-item ">
+                      <span>Balance</span>
+                                          </a>
+                                  </div>
+              </div>
+
+              <div class="inv-left-menu-row">
+                <button type="button" class="inv-left-menu-item inv-left-menu-trigger" data-submenu-target="import">
+                  <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#8681;</span><span>Import</span></span>
+                  <span class="inv-submenu-caret" aria-hidden="true">&#8250;</span>
+                </button>
+                <div class="inv-left-submenu" data-submenu="import">
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;import" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#8681;</span><span>Import Invoices</span></span>
+                    </a>
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;recurring&#x2F;import" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#8635;</span><span>Import Recurring Invoices</span></span>
+                    </a>
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;debit-notes&#x2F;import" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#8799;</span><span>Import Debit Notes</span></span>
+                    </a>
+                                  </div>
+              </div>
+
+              <div class="inv-left-menu-row">
+                <button type="button" class="inv-left-menu-item inv-left-menu-trigger" data-submenu-target="export">
+                  <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#8679;</span><span>Export</span></span>
+                  <span class="inv-submenu-caret" aria-hidden="true">&#8250;</span>
+                </button>
+                <div class="inv-left-submenu" data-submenu="export">
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;export" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#8679;</span><span>Export Invoices</span></span>
+                    </a>
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;export&#x2F;current-view" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#128065;</span><span>Export Current View</span></span>
+                    </a>
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;recurring&#x2F;export" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#8635;</span><span>Export Recurring Invoices</span></span>
+                    </a>
+                                      <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;export&#x2F;e-way-bill" class="inv-left-submenu-item">
+                      <span class="inv-submenu-label"><span class="inv-glyph" aria-hidden="true">&#8799;</span><span>Export e-Way Bill</span></span>
+                    </a>
+                                  </div>
+              </div>
+
+              <div class="inv-left-menu-divider"></div>
+              <a href="http://localhost:8080/index.php/sales/invoices/preferences" class="inv-left-menu-item">
+                <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#9881;</span><span>Preferences</span></span>
+              </a>
+              <button type="button" class="inv-left-menu-item js-soon" data-label="Manage Custom Fields">
+                <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#9638;</span><span>Manage Custom Fields</span></span>
+              </button>
+              <button type="button" class="inv-left-menu-item js-soon" data-label="Online Payments">
+                <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#128179;</span><span>Online Payments</span></span>
+              </button>
+              <div class="inv-left-menu-divider"></div>
+              <a href="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8" class="inv-left-menu-item">
+                <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#8635;</span><span>Refresh List</span></span>
+              </a>
+              <button type="button" class="inv-left-menu-item js-reset-columns">
+                <span class="inv-left-menu-label"><span class="inv-glyph" aria-hidden="true">&#8634;</span><span>Reset Column Width</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form method="get" action="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8" class="inv-left-filters">
+        <input type="text" name="search" placeholder="Search in invoices" value="">
+        <select name="status">
+                      <option value="" selected>
+              All Invoices            </option>
+                      <option value="draft" >
+              Draft Invoices            </option>
+                      <option value="locked" >
+              Locked Invoices            </option>
+                      <option value="pending_approval" >
+              Invoices Pending Approval            </option>
+                      <option value="approved" >
+              Approved Invoices            </option>
+                      <option value="customer_viewed" >
+              Customer Viewed Invoices            </option>
+                      <option value="partially_paid" >
+              Partially Paid Invoices            </option>
+                      <option value="unpaid" >
+              Unpaid Invoices            </option>
+                      <option value="overdue" >
+              Overdue Invoices            </option>
+                      <option value="payment_initiated" >
+              Payment Initiated Invoices            </option>
+                      <option value="paid" >
+              Paid Invoices            </option>
+                      <option value="void" >
+              Void Invoices            </option>
+                      <option value="debit_note" >
+              Debit Note            </option>
+                      <option value="write_off" >
+              Written Off Invoices            </option>
+                  </select>
+        <button type="submit">Go</button>
+      </form>
+
+      <div class="inv-left-list">
+                                          <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;10">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">hfgh</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-008</span>
+                <span class="inv-left-row-date">09/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-today">
+                PENDING APPROVAL                              </div>
+            </div>
+                                  <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;9">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">cvxvx</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-007</span>
+                <span class="inv-left-row-date">06/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-today">
+                PENDING APPROVAL                              </div>
+            </div>
+                                  <div class="inv-left-row active" data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">Zylker Inc</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-006</span>
+                <span class="inv-left-row-date">06/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-draft">
+                DRAFT                              </div>
+            </div>
+                                  <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;7">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">Zylker Inc</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-005</span>
+                <span class="inv-left-row-date">06/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-draft">
+                DRAFT                              </div>
+            </div>
+                                  <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;6">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">Zylker Inc</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-004</span>
+                <span class="inv-left-row-date">06/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-draft">
+                DRAFT                              </div>
+            </div>
+                                  <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;5">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">Zylker Inc</div>
+                <div class="inv-left-row-amount">Rs.12,500.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-003</span>
+                <span class="inv-left-row-date">05/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-draft">
+                DRAFT                              </div>
+            </div>
+                                  <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;2">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">dfdd</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-002</span>
+                <span class="inv-left-row-date">02/03/2026</span>
+              </div>
+              <div class="inv-left-row-status is-open">
+                DUE IN 37 DAYS                              </div>
+            </div>
+                                  <div class="inv-left-row " data-url="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;1">
+              <div class="inv-left-row-main">
+                <div class="inv-left-row-customer">bcvb</div>
+                <div class="inv-left-row-amount">Rs.0.00</div>
+              </div>
+              <div class="inv-left-row-sub">
+                <span class="inv-left-row-code">MTPL-25-26-001</span>
+                <span class="inv-left-row-date">26/02/2026</span>
+              </div>
+              <div class="inv-left-row-status is-open">
+                DUE IN 34 DAYS                              </div>
+            </div>
+                        </div>
+    </aside>
+
+    <section class="inv-detail-right">
+            
+      <div class="inv-right-head">
+        <div>
+          <div class="inv-branch-line">Branch: Head Office</div>
+          <div class="inv-doc-title-wrap">
+            <h3 class="inv-doc-no">MTPL-25-26-006</h3>
+            <span class="inv-status-pill is-draft">DRAFT</span>
+          </div>
+        </div>
+        <div class="inv-right-actions">
+                      <a href="http://localhost:8080/index.php/sales/invoices/8/edit" class="inv-action-link"><i class="fas fa-pen"></i><span>Edit</span></a>
+                                          <form method="post" action="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x2F;submit-approval" class="inv-inline-form">
+              <input type="hidden" name="csrf_test_name" value="657d1c8061db92a5a4621ce3ca85f8bb">              <input type="hidden" name="return_url" value="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8">
+              <button type="submit" class="inv-action-link"><i class="fas fa-check-circle"></i><span>Submit for Approval</span></button>
+            </form>
+                                        <a href="http://localhost:8080/index.php/sales/invoices/8/pdf?inline=1" target="_blank" class="inv-action-link"><i class="fas fa-print"></i><span>PDF / Print</span></a>
+          <a href="http://localhost:8080/index.php/sales/invoices/8/pdf" class="inv-action-link"><i class="fas fa-file-download"></i><span>Download PDF</span></a>
+          
+          <div class="inv-action-menu-wrap">
+            <button type="button" id="inv_action_menu_btn" class="inv-action-kebab" aria-label="Invoice actions">
+              <span class="inv-kebab-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <div id="inv_action_menu" class="inv-action-menu hidden">
+                            <a class="inv-action-menu-item" href="http://localhost:8080/index.php/sales/invoices/recurring/new?from_invoice_id=8"><i class="fas fa-sync-alt"></i><span>Make Recurring</span></a>
+                                                          <a class="inv-action-menu-item" href="http://localhost:8080/index.php/sales/invoices/8/edit"><i class="fas fa-pen"></i><span>Edit Invoice</span></a>
+                            <a class="inv-action-menu-item" href="http://localhost:8080/index.php/sales/invoices/8/pdf"><i class="fas fa-file-pdf"></i><span>Download PDF</span></a>
+                                                        <div class="inv-action-menu-divider"></div>
+              <form method="POST" action="http://localhost:8080/index.php/sales/invoices/8/delete" onsubmit="return confirm('Delete this invoice?')">
+                <input type="hidden" name="csrf_test_name" value="657d1c8061db92a5a4621ce3ca85f8bb">                <button type="submit" class="inv-action-menu-item text-danger"><i class="fas fa-trash-alt"></i><span>Delete</span></button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="inv-preview-toolbar">
+        <div><strong>Customer:</strong> Zylker Inc</div>
+        <div><strong>Invoice Date:</strong> 06 Mar 2026</div>
+                <div><strong>Due Date:</strong> 06 Mar 2026</div>
+              </div>
+
+      <div class="inv-preview-panel inv-preview-panel-has-tools">
+        <div class="inv-preview-tools">
+          <div class="inv-preview-customize">
+            <button type="button" id="inv_preview_customize_btn" class="inv-preview-customize-btn">
+              <i class="fas fa-cog"></i><span>Customize</span><span class="inv-new-caret">&#9662;</span>
+            </button>
+            <div id="inv_preview_customize_menu" class="inv-preview-customize-menu hidden">
+              <button type="button" id="inv_change_template_btn" class="inv-preview-customize-item"><span>Change Template</span></button>
+              <a href="http://localhost:8080/index.php/sales/invoices/template-settings" class="inv-preview-customize-item"><span>Edit Template</span></a>
+              <a href="http://localhost:8080/index.php/sales/invoices/8/pdf?inline=1" target="_blank" class="inv-preview-customize-item"><span>Print Options</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div id="inv_template_picker" class="inv-template-picker hidden">
+          <div class="inv-template-picker-head">
+            <strong>Choose Template</strong>
+            <button type="button" id="inv_template_picker_close" class="inv-template-picker-close" aria-label="Close">&times;</button>
+          </div>
+          <input type="text" id="inv_template_search" class="inv-template-search" placeholder="Search Template">
+          <form method="post" action="http://localhost:8080/index.php/sales/invoices/template-settings" class="inv-template-list">
+            <input type="hidden" name="csrf_test_name" value="657d1c8061db92a5a4621ce3ca85f8bb">            <input type="hidden" name="quick_template_switch" value="1">
+            <input type="hidden" name="return_url" value="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8">
+                          <button
+                type="submit"
+                name="template_name"
+                value="classic"
+                class="inv-template-card "
+                data-template-label="tax&#x20;invoice&#x20;classic"
+              >
+                <span class="inv-template-card-name">Tax Invoice</span>
+                <span class="inv-template-card-key">Classic</span>
+                              </button>
+                          <button
+                type="submit"
+                name="template_name"
+                value="modern"
+                class="inv-template-card active"
+                data-template-label="spreadsheet&#x20;-&#x20;lite&#x20;modern"
+              >
+                <span class="inv-template-card-name">Spreadsheet - Lite</span>
+                <span class="inv-template-card-key">Modern</span>
+                <span class="inv-template-selected">Selected</span>              </button>
+                          <button
+                type="submit"
+                name="template_name"
+                value="compact"
+                class="inv-template-card "
+                data-template-label="standard&#x20;template&#x20;compact"
+              >
+                <span class="inv-template-card-name">Standard Template</span>
+                <span class="inv-template-card-key">Compact</span>
+                              </button>
+                      </form>
+        </div>
+
+        <iframe src="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x2F;pdf&#x3F;inline&#x3D;1" title="Invoice PDF Preview" loading="lazy"></iframe>
+      </div>
+
+      <div class="inv-totals-strip">
+        <div><span>Sub Total</span><strong>Rs.0.00</strong></div>
+        <div><span>Total</span><strong>Rs.0.00</strong></div>
+        <div><span>Balance Due</span><strong>Rs.0.00</strong></div>
+      </div>
+
+          </section>
+  </div>
+</div>
+
+  <div class="modal fade inv-side-payment-modal" id="invRecordPaymentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <form method="post" action="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x2F;record-payment">
+          <input type="hidden" name="csrf_test_name" value="657d1c8061db92a5a4621ce3ca85f8bb">          <input type="hidden" name="return_url" value="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8">
+          <div class="modal-header">
+            <h5 class="modal-title">Record Payment</h5>
+            <button type="button" class="btn-close" data-inv-modal-close aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-2">
+              <label class="form-label">Payment Date</label>
+              <input type="date" name="payment_date" class="form-control" value="2026-03-09" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Amount</label>
+              <input type="number" step="0.01" min="0.01" max="0.00" name="amount" class="form-control" required>
+            </div>
+            <div class="mb-2 form-check">
+              <input type="checkbox" value="1" class="form-check-input" id="inv_mark_initiated_only" name="mark_initiated_only">
+              <label class="form-check-label" for="inv_mark_initiated_only">Mark payment as initiated only</label>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Payment Mode</label>
+              <select name="payment_mode" class="form-select">
+                <option value="">Select</option>
+                <option value="cash">Cash</option>
+                <option value="bank_transfer">Bank Transfer</option>
+                <option value="upi">UPI</option>
+                <option value="cheque">Cheque</option>
+                <option value="card">Card</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Reference Number</label>
+              <input type="text" name="reference_number" class="form-control" maxlength="100">
+            </div>
+            <div class="mb-0">
+              <label class="form-label">Notes</label>
+              <textarea name="notes" class="form-control" rows="2" maxlength="1000"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-inv-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-success">Save Payment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="invWriteOffModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form method="post" action="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x2F;write-off">
+          <input type="hidden" name="csrf_test_name" value="657d1c8061db92a5a4621ce3ca85f8bb">          <input type="hidden" name="return_url" value="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8">
+          <div class="modal-header">
+            <h5 class="modal-title">Write Off Invoice</h5>
+            <button type="button" class="btn-close" data-inv-modal-close aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-2 small text-muted">Balance Due: Rs.0.00</div>
+            <div class="mb-2">
+              <label class="form-label">Write Off Date</label>
+              <input type="date" name="write_off_date" class="form-control" value="2026-03-09" required>
+            </div>
+            <label class="form-label">Reason</label>
+            <textarea name="write_off_reason" class="form-control" rows="3" maxlength="1500" required></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-inv-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-danger">Write It Off</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="invRejectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form method="post" action="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8&#x2F;reject">
+          <input type="hidden" name="csrf_test_name" value="657d1c8061db92a5a4621ce3ca85f8bb">          <input type="hidden" name="return_url" value="http&#x3A;&#x2F;&#x2F;localhost&#x3A;8080&#x2F;index.php&#x2F;sales&#x2F;invoices&#x2F;8">
+          <div class="modal-header">
+            <h5 class="modal-title">Reject Approval</h5>
+            <button type="button" class="btn-close" data-inv-modal-close aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <label class="form-label">Remarks</label>
+            <textarea name="remarks" class="form-control" rows="3" maxlength="1000" required></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-inv-modal-close>Cancel</button>
+            <button type="submit" class="btn btn-warning">Reject</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<style>
+.inv-detail-page { padding: 10px 12px; min-width: 0; }
+.inv-detail-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  min-height: calc(100vh - 170px);
+  background: #fff;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  overflow: visible;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.inv-detail-left {
+  border-right: 1px solid #e5e7eb;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.inv-left-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  gap: 8px;
+}
+.inv-left-title-wrap { position: relative; }
+.inv-left-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+}
+.inv-left-caret { color: #6b7280; font-size: 11px; line-height: 1; }
+.inv-left-title-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 166px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  z-index: 60;
+  padding: 6px 0;
+  max-height: min(360px, calc(100vh - 140px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.inv-left-title-menu.hidden { display: none; }
+.inv-left-title-menu.open-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.inv-left-title-item { display: block; text-decoration: none; color: #374151; font-size: 13px; padding: 7px 12px; }
+.inv-left-title-item:hover, .inv-left-title-item.active { background: #eff6ff; color: #1d4ed8; }
+
+.inv-left-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.inv-new-wrap { position: relative; }
+.inv-btn-new-split {
+  height: 26px;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.inv-new-caret { font-size: 11px; }
+.inv-btn-new-split:hover { background: #15803d; }
+.inv-btn-new-single {
+  text-decoration: none;
+  gap: 0;
+}
+.inv-new-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 198px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  z-index: 120;
+  padding: 6px 0;
+  max-height: min(300px, calc(100vh - 140px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.inv-new-menu.hidden { display: none; }
+.inv-new-menu.open-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.inv-new-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: block;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #374151;
+  text-decoration: none;
+}
+.inv-new-menu-item:hover { background: #eff6ff; color: #1d4ed8; }
+
+.inv-left-menu-wrap { position: relative; }
+.inv-left-icon-btn,
+.inv-action-kebab {
+  width: 28px;
+  height: 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #334155;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.inv-kebab-dots { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.inv-kebab-dots span { width: 3px; height: 3px; border-radius: 999px; background: currentColor; display: block; }
+
+.inv-left-menu,
+.inv-action-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  z-index: 120;
+  padding: 6px 0;
+  max-height: min(420px, calc(100vh - 140px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.inv-left-menu.hidden,
+.inv-action-menu.hidden { display: none; }
+.inv-left-menu.open-up,
+.inv-action-menu.open-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.inv-left-menu-divider { border-top: 1px solid #eef2f7; margin: 5px 0; }
+.inv-left-menu-row { position: relative; }
+.inv-left-menu-item,
+.inv-action-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  text-align: left;
+  text-decoration: none;
+  color: #374151;
+  font-size: 13px;
+}
+.inv-left-menu-item { justify-content: space-between; }
+.inv-left-menu-label { display: inline-flex; align-items: center; gap: 8px; }
+.inv-glyph { width: 14px; color: #6b7280; text-align: center; font-size: 12px; line-height: 1; flex: 0 0 14px; }
+.inv-submenu-caret { color: #94a3b8; font-size: 11px; }
+.inv-action-menu-item i { width: 14px; color: #6b7280; text-align: center; }
+.inv-left-menu-item:hover,
+.inv-action-menu-item:hover { background: #eff6ff; color: #1d4ed8; }
+.inv-left-menu-item:hover .inv-submenu-caret { color: #1d4ed8; }
+.inv-left-menu-item:hover .inv-glyph { color: #1d4ed8; }
+.inv-left-submenu {
+  position: absolute;
+  top: -6px;
+  left: calc(100% + 6px);
+  right: auto;
+  width: 210px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  z-index: 62;
+  padding: 6px 0;
+  display: none;
+  max-height: min(320px, calc(100vh - 140px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.inv-left-menu-row.open > .inv-left-submenu { display: block; }
+.inv-left-menu-row.open-left > .inv-left-submenu {
+  left: auto;
+  right: calc(100% + 6px);
+}
+.inv-left-menu-row.open-up > .inv-left-submenu {
+  top: auto;
+  bottom: -6px;
+}
+.inv-left-submenu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #374151;
+  font-size: 13px;
+}
+.inv-submenu-label { display: inline-flex; align-items: center; gap: 8px; }
+.inv-left-submenu-item:hover,
+.inv-left-submenu-item.active { background: #eff6ff; color: #1d4ed8; }
+.inv-left-submenu-item:hover .inv-glyph,
+.inv-left-submenu-item.active .inv-glyph { color: #1d4ed8; }
+.inv-action-menu-wrap { position: relative; }
+.inv-action-menu-divider { border-top: 1px solid #eef2f7; margin: 6px 0; }
+
+.inv-left-filters {
+  display: grid;
+  grid-template-columns: 1fr 86px 40px;
+  gap: 6px;
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+.inv-left-filters input,
+.inv-left-filters select,
+.inv-left-filters button {
+  height: 30px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.inv-left-filters input,
+.inv-left-filters select { padding: 4px 8px; }
+.inv-left-filters select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
+  background-position: calc(100% - 13px) calc(50% - 2px), calc(100% - 8px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 24px;
+}
+.inv-left-filters button { background: #111827; color: #fff; }
+
+.inv-left-list { overflow: auto; background: #fff; }
+.inv-left-empty { padding: 18px 12px; color: #6b7280; font-size: 13px; }
+.inv-left-row {
+  padding: 10px 11px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+}
+.inv-left-row:hover { background: #f8fbff; }
+.inv-left-row.active { background: #eff6ff; border-left: 2px solid #2563eb; padding-left: 9px; }
+.inv-left-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inv-left-row-customer {
+  color: #111827;
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inv-left-row-amount { color: #111827; font-size: 12px; font-weight: 600; }
+.inv-left-row-sub {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inv-left-row-code { color: #2563eb; font-size: 11px; }
+.inv-left-row-date { color: #6b7280; font-size: 11px; }
+.inv-left-row-status { margin-top: 2px; font-size: 10px; font-weight: 600; }
+
+.inv-left-row-status.is-paid { color: #16a34a; }
+.inv-left-row-status.is-overdue { color: #dc2626; }
+.inv-left-row-status.is-draft { color: #6b7280; }
+.inv-left-row-status.is-today { color: #ea580c; }
+.inv-left-row-status.is-open { color: #2563eb; }
+
+.inv-detail-right {
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  overflow: auto;
+  min-width: 0;
+}
+.inv-right-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.inv-approval-meta {
+  margin-top: 8px;
+  border: 1px solid #dbe6ff;
+  background: #f8fbff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #334155;
+}
+.inv-approval-meta-link {
+  color: #2563eb;
+  text-decoration: none;
+  margin-left: auto;
+  font-weight: 600;
+}
+.inv-approval-meta-link:hover { text-decoration: underline; }
+.inv-branch-line { font-size: 12px; color: #6b7280; }
+.inv-doc-title-wrap { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.inv-doc-no { margin: 0; font-size: 28px; line-height: 1.1; color: #111827; }
+.inv-status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+.inv-status-pill.is-paid { background: #ecfdf3; color: #15803d; }
+.inv-status-pill.is-overdue { background: #fef2f2; color: #b91c1c; }
+.inv-status-pill.is-draft { background: #f3f4f6; color: #475569; }
+.inv-status-pill.is-today { background: #fff7ed; color: #c2410c; }
+.inv-status-pill.is-open { background: #eff6ff; color: #1d4ed8; }
+
+.inv-right-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 60%;
+}
+.inv-action-link {
+  border: none;
+  background: transparent;
+  color: #374151;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+.inv-action-link i { color: #6b7280; font-size: 11px; }
+.inv-action-link:hover { color: #111827; text-decoration: underline; }
+
+.inv-preview-toolbar {
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+  color: #334155;
+}
+
+.inv-preview-panel {
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  position: relative;
+  padding: 48px 12px 12px;
+  overflow-x: auto;
+}
+.inv-preview-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 25;
+}
+.inv-preview-customize { position: relative; }
+.inv-preview-customize-btn {
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: #14b86f;
+  color: #fff;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.inv-preview-customize-btn:hover { background: #11a061; }
+.inv-preview-customize-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 210px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  z-index: 40;
+  padding: 6px 0;
+}
+.inv-preview-customize-menu.hidden { display: none; }
+.inv-preview-customize-menu.open-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.inv-preview-customize-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  text-decoration: none;
+  color: #374151;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.inv-preview-customize-item:hover { background: #eff6ff; color: #1d4ed8; }
+.inv-template-picker {
+  position: absolute;
+  top: 44px;
+  right: 10px;
+  width: 260px;
+  max-height: 380px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.inv-template-picker.hidden { display: none; }
+.inv-template-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef2f7;
+  font-size: 14px;
+}
+.inv-template-picker-close {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-size: 20px;
+  line-height: 1;
+}
+.inv-template-search {
+  margin: 10px 12px;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.inv-template-list {
+  padding: 0 10px 10px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.inv-template-card {
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.inv-template-card:hover { border-color: #93c5fd; background: #f8fbff; }
+.inv-template-card.active {
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+.inv-template-card-name { font-size: 13px; color: #111827; font-weight: 600; }
+.inv-template-card-key { font-size: 11px; color: #6b7280; }
+.inv-template-selected { font-size: 11px; color: #2563eb; font-weight: 600; }
+.inv-preview-panel iframe {
+  width: 100%;
+  height: clamp(680px, 78vh, 1100px);
+  min-height: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.inv-totals-strip {
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.inv-totals-strip div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+.inv-totals-strip strong { color: #111827; font-size: 18px; line-height: 1.2; }
+.inv-inline-form { margin: 0; display: inline-flex; }
+
+/* Fallback modal styles for pages where bootstrap modal CSS/JS is not active. */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.42);
+}
+.modal.show { display: block; }
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 1.75rem auto;
+  max-width: 520px;
+}
+.modal-dialog-scrollable {
+  max-height: calc(100vh - 2rem);
+}
+.modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+}
+.modal-header,
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.modal-footer {
+  border-top: 1px solid #e5e7eb;
+  border-bottom: none;
+  justify-content: flex-end;
+}
+.modal-body {
+  padding: 12px 14px;
+}
+.btn-close {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  color: #ef4444;
+}
+.inv-side-payment-modal .modal-dialog {
+  margin: 0 0 0 auto;
+  width: min(420px, 100vw);
+  max-width: min(420px, 100vw);
+  height: 100vh;
+  transform: translateX(100%);
+  transition: transform .22s ease;
+}
+.inv-side-payment-modal.show .modal-dialog {
+  transform: translateX(0);
+}
+.inv-side-payment-modal .modal-content {
+  height: 100vh;
+  border-radius: 0;
+  border-left: 1px solid #e5e7eb;
+}
+.inv-side-payment-modal .modal-header,
+.inv-side-payment-modal .modal-footer {
+  border-radius: 0;
+}
+.inv-side-payment-modal .modal-body {
+  overflow-y: auto;
+}
+.inv-workflow-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.inv-workflow-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.inv-workflow-card h6 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+.inv-mini-table-wrap {
+  max-height: 220px;
+  overflow: auto;
+}
+.inv-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.inv-mini-table th,
+.inv-mini-table td {
+  border-bottom: 1px solid #eef2f7;
+  padding: 6px 4px;
+  font-size: 12px;
+  color: #334155;
+}
+.inv-mini-table th {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: #64748b;
+}
+.inv-event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+}
+.inv-event-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+.inv-event-list li:last-child { border-bottom: none; }
+.inv-event-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.inv-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #64748b;
+}
+.inv-event-remarks {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #334155;
+}
+
+@media (max-width: 1200px) {
+  .inv-detail-shell { grid-template-columns: 1fr; }
+  .inv-detail-left { border-right: none; border-bottom: 1px solid #e5e7eb; max-height: 44vh; }
+  .inv-right-actions { max-width: 100%; justify-content: flex-start; }
+  .inv-doc-no { font-size: 24px; }
+  .inv-totals-strip { grid-template-columns: 1fr; }
+  .inv-workflow-grid { grid-template-columns: 1fr; }
+  .inv-left-head { flex-wrap: wrap; }
+  .inv-left-actions { margin-left: 0; width: 100%; justify-content: flex-end; }
+  .inv-left-filters { grid-template-columns: 1fr 1fr; }
+  .inv-left-filters button { grid-column: span 2; }
+  .inv-left-menu,
+  .inv-action-menu,
+  .inv-new-menu,
+  .inv-left-submenu { max-width: calc(100vw - 24px); }
+}
+
+@media (max-width: 900px) {
+  .inv-left-menu {
+    width: min(280px, calc(100vw - 18px));
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: visible;
+  }
+  .inv-left-submenu {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    margin: 4px 8px 8px;
+    border-color: #e5e7eb;
+    border-radius: 4px;
+    box-shadow: none;
+    z-index: auto;
+  }
+  .inv-left-menu-row.open-left > .inv-left-submenu {
+    left: auto;
+    right: auto;
+  }
+  .inv-left-menu-row.open > .inv-left-menu-item .inv-submenu-caret {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .inv-detail-page { padding: 8px; }
+  .inv-left-head { padding: 8px; }
+  .inv-left-title-btn { font-size: 13px; }
+  .inv-left-actions { justify-content: flex-start; }
+  .inv-new-menu {
+    width: min(240px, calc(100vw - 22px));
+  }
+  .inv-left-filters { grid-template-columns: 1fr; }
+  .inv-left-filters button { grid-column: auto; }
+  .inv-left-row {
+    padding: 8px 9px;
+  }
+  .inv-left-row-main,
+  .inv-left-row-sub {
+    gap: 6px;
+  }
+  .inv-left-row-customer {
+    max-width: 52vw;
+  }
+  .inv-detail-right { padding: 8px; }
+  .inv-right-head { flex-direction: column; padding: 8px 10px; }
+  .inv-approval-meta { gap: 8px; }
+  .inv-approval-meta-link { margin-left: 0; width: 100%; }
+  .inv-doc-no { font-size: 20px; }
+  .inv-doc-title-wrap { flex-wrap: wrap; }
+  .inv-preview-panel { padding: 46px 8px 8px; }
+  .inv-template-picker {
+    right: 6px;
+    width: min(260px, calc(100vw - 46px));
+  }
+  .inv-preview-panel iframe {
+    height: clamp(520px, 70vh, 860px);
+  }
+  .inv-side-payment-modal .modal-dialog {
+    width: 100vw;
+    max-width: 100vw;
+  }
+}
+</style>
+
+<script>
+document.querySelectorAll('.inv-left-row').forEach((row) => {
+  row.addEventListener('click', function (event) {
+    if (event.target.closest('a,button,input,select,label,form')) {
+      return;
+    }
+    const url = String(row.getAttribute('data-url') || '').trim();
+    if (url !== '') {
+      window.location.assign(url);
+    }
+  });
+});
+
+const newBtn = document.getElementById('inv_new_btn');
+const newMenu = document.getElementById('inv_new_menu');
+const leftMenuBtn = document.getElementById('inv_left_menu_btn');
+const leftMenu = document.getElementById('inv_left_menu');
+const leftTitleBtn = document.getElementById('inv_left_title_btn');
+const leftTitleMenu = document.getElementById('inv_left_title_menu');
+const actionMenuBtn = document.getElementById('inv_action_menu_btn');
+const actionMenu = document.getElementById('inv_action_menu');
+const previewCustomizeBtn = document.getElementById('inv_preview_customize_btn');
+const previewCustomizeMenu = document.getElementById('inv_preview_customize_menu');
+const changeTemplateBtn = document.getElementById('inv_change_template_btn');
+const templatePicker = document.getElementById('inv_template_picker');
+const templatePickerClose = document.getElementById('inv_template_picker_close');
+const templateSearch = document.getElementById('inv_template_search');
+const templateCards = Array.from(document.querySelectorAll('.inv-template-card'));
+const leftMenuTriggers = leftMenu ? Array.from(leftMenu.querySelectorAll('.inv-left-menu-trigger')) : [];
+const modalOpenTriggers = Array.from(document.querySelectorAll('[data-inv-modal-open]'));
+const modalRoots = Array.from(document.querySelectorAll('.modal'));
+
+const closeAllInvModals = function() {
+  modalRoots.forEach((modal) => {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+  document.body.classList.remove('inv-modal-open');
+  document.body.style.overflow = '';
+};
+
+const openInvModal = function(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) {
+    return;
+  }
+  closeAllInvModals();
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('inv-modal-open');
+  document.body.style.overflow = 'hidden';
+};
+
+const closeLeftSubmenus = function() {
+  leftMenu?.querySelectorAll('.inv-left-menu-row.open').forEach((row) => row.classList.remove('open', 'open-left', 'open-up'));
+};
+
+const closeAllMenus = function() {
+  newMenu?.classList.add('hidden');
+  leftMenu?.classList.add('hidden');
+  leftTitleMenu?.classList.add('hidden');
+  actionMenu?.classList.add('hidden');
+  previewCustomizeMenu?.classList.add('hidden');
+  templatePicker?.classList.add('hidden');
+  closeLeftSubmenus();
+};
+
+const isCompactViewport = function() {
+  return window.matchMedia('(max-width: 900px)').matches;
+};
+
+const positionFloatingMenu = function(menu, anchor) {
+  if (!menu || !anchor || menu.classList.contains('hidden')) {
+    return;
+  }
+  menu.classList.remove('open-up');
+  const defaultRect = menu.getBoundingClientRect();
+  if (defaultRect.bottom <= (window.innerHeight - 8)) {
+    return;
+  }
+  const anchorRect = anchor.getBoundingClientRect();
+  const spaceAbove = anchorRect.top - 8;
+  const spaceBelow = window.innerHeight - anchorRect.bottom - 8;
+  if (spaceAbove <= spaceBelow) {
+    return;
+  }
+  menu.classList.add('open-up');
+  const flippedRect = menu.getBoundingClientRect();
+  if (flippedRect.top < 8) {
+    menu.classList.remove('open-up');
+  }
+};
+
+const positionSubmenu = function(row) {
+  const submenu = row.querySelector('.inv-left-submenu');
+  if (!submenu) {
+    return;
+  }
+  row.classList.remove('open-left', 'open-up');
+  if (isCompactViewport()) {
+    return;
+  }
+  const rectRight = submenu.getBoundingClientRect();
+  if (rectRight.right > (window.innerWidth - 8)) {
+    row.classList.add('open-left');
+    const rectLeft = submenu.getBoundingClientRect();
+    if (rectLeft.left < 8) {
+      row.classList.remove('open-left');
+    }
+  }
+  const rectBottom = submenu.getBoundingClientRect();
+  if (rectBottom.bottom > (window.innerHeight - 8)) {
+    const rowRect = row.getBoundingClientRect();
+    const spaceAbove = rowRect.top - 8;
+    const spaceBelow = window.innerHeight - rowRect.bottom - 8;
+    if (spaceAbove > spaceBelow) {
+      row.classList.add('open-up');
+      const rectFlipped = submenu.getBoundingClientRect();
+      if (rectFlipped.top < 8) {
+        row.classList.remove('open-up');
+      }
+    }
+  }
+};
+
+newBtn?.addEventListener('click', function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  const willOpen = newMenu?.classList.contains('hidden');
+  closeAllMenus();
+  if (willOpen) {
+    newMenu?.classList.remove('hidden');
+    positionFloatingMenu(newMenu, newBtn);
+  }
+});
+leftMenuBtn?.addEventListener('click', function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  const willOpen = leftMenu?.classList.contains('hidden');
+  closeAllMenus();
+  if (willOpen) {
+    leftMenu?.classList.remove('hidden');
+    positionFloatingMenu(leftMenu, leftMenuBtn);
+  }
+});
+leftTitleBtn?.addEventListener('click', function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  const willOpen = leftTitleMenu?.classList.contains('hidden');
+  closeAllMenus();
+  if (willOpen) {
+    leftTitleMenu?.classList.remove('hidden');
+    positionFloatingMenu(leftTitleMenu, leftTitleBtn);
+  }
+});
+actionMenuBtn?.addEventListener('click', function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  const willOpen = actionMenu?.classList.contains('hidden');
+  closeAllMenus();
+  if (willOpen) {
+    actionMenu?.classList.remove('hidden');
+    positionFloatingMenu(actionMenu, actionMenuBtn);
+  }
+});
+
+previewCustomizeBtn?.addEventListener('click', function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  const willOpen = previewCustomizeMenu?.classList.contains('hidden');
+  closeAllMenus();
+  if (willOpen) {
+    previewCustomizeMenu?.classList.remove('hidden');
+    positionFloatingMenu(previewCustomizeMenu, previewCustomizeBtn);
+  }
+});
+
+changeTemplateBtn?.addEventListener('click', function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  previewCustomizeMenu?.classList.add('hidden');
+  templatePicker?.classList.toggle('hidden');
+  if (!templatePicker?.classList.contains('hidden')) {
+    templateSearch?.focus();
+  }
+});
+
+templatePickerClose?.addEventListener('click', function (event) {
+  event.preventDefault();
+  templatePicker?.classList.add('hidden');
+});
+
+modalOpenTriggers.forEach((btn) => {
+  btn.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const modalId = String(btn.getAttribute('data-inv-modal-open') || '').trim();
+    if (modalId === '') {
+      return;
+    }
+    closeAllMenus();
+    openInvModal(modalId);
+  });
+});
+
+document.querySelectorAll('[data-inv-modal-close]').forEach((btn) => {
+  btn.addEventListener('click', function (event) {
+    event.preventDefault();
+    closeAllInvModals();
+  });
+});
+
+modalRoots.forEach((modal) => {
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) {
+      closeAllInvModals();
+    }
+  });
+});
+
+templateSearch?.addEventListener('input', function () {
+  const needle = String(templateSearch.value || '').trim().toLowerCase();
+  templateCards.forEach((card) => {
+    const label = String(card.getAttribute('data-template-label') || '').toLowerCase();
+    card.style.display = (needle === '' || label.includes(needle)) ? '' : 'none';
+  });
+});
+
+leftMenuTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const row = trigger.closest('.inv-left-menu-row');
+    if (!row) {
+      return;
+    }
+    const willOpen = !row.classList.contains('open');
+    closeLeftSubmenus();
+    if (willOpen) {
+      row.classList.add('open');
+      positionSubmenu(row);
+    }
+  });
+});
+
+document.addEventListener('click', function (event) {
+  const target = event.target;
+  if (
+    (newMenu && newMenu.contains(target)) ||
+    (newBtn && newBtn.contains(target)) ||
+    (leftMenu && leftMenu.contains(target)) ||
+    (leftMenuBtn && leftMenuBtn.contains(target)) ||
+    (leftTitleMenu && leftTitleMenu.contains(target)) ||
+    (leftTitleBtn && leftTitleBtn.contains(target)) ||
+    (actionMenu && actionMenu.contains(target)) ||
+    (actionMenuBtn && actionMenuBtn.contains(target)) ||
+    (previewCustomizeMenu && previewCustomizeMenu.contains(target)) ||
+    (previewCustomizeBtn && previewCustomizeBtn.contains(target)) ||
+    (templatePicker && templatePicker.contains(target)) ||
+    target.closest('.modal')
+  ) {
+    return;
+  }
+  closeAllMenus();
+});
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeAllInvModals();
+    closeAllMenus();
+  }
+});
+
+window.addEventListener('resize', function() {
+  positionFloatingMenu(newMenu, newBtn);
+  positionFloatingMenu(leftMenu, leftMenuBtn);
+  positionFloatingMenu(leftTitleMenu, leftTitleBtn);
+  positionFloatingMenu(actionMenu, actionMenuBtn);
+  positionFloatingMenu(previewCustomizeMenu, previewCustomizeBtn);
+  leftMenu?.querySelectorAll('.inv-left-menu-row.open').forEach((row) => positionSubmenu(row));
+});
+
+document.querySelectorAll('.js-reset-columns').forEach((node) => {
+  node.addEventListener('click', function (event) {
+    event.preventDefault();
+    Object.keys(window.localStorage || {}).forEach((key) => {
+      if (String(key).startsWith('invoice_col_width_')) {
+        window.localStorage.removeItem(key);
+      }
+    });
+    window.location.reload();
+  });
+});
+
+document.querySelectorAll('.js-soon').forEach((node) => {
+  node.addEventListener('click', function (event) {
+    event.preventDefault();
+    const label = String(node.getAttribute('data-label') || 'This option');
+    window.alert(label + ' will be connected next.');
+  });
+});
+</script>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV — only on mobile -->
+    <!-- DEBUG-VIEW START 3 APPPATH\Views\layouts\mobile-nav.php -->
+
+<nav id="mobile-bottom-nav"
+     class="md:hidden fixed bottom-0 left-0 right-0 z-[60] bg-white border-t border-gray-200 dark:bg-slate-900 dark:border-slate-800 safe-area-bottom">
+
+    <div class="flex items-stretch h-16">
+
+        
+
+            </div>
+</nav>
+
+
+<div id="mobile-more-sheet"
+     class="md:hidden fixed inset-0 z-[70] pointer-events-none">
+
+  
+    <div id="mobile-sheet-backdrop"
+         class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300">
+    </div>
+
+    <div id="mobile-sheet-panel"
+         class="absolute bottom-0 left-0 right-0 bg-white dark:bg-slate-900 rounded-t-2xl
+                translate-y-full transition-transform duration-300 ease-out
+                max-h-[75vh] flex flex-col shadow-2xl">
+
+     
+        <div class="flex justify-center pt-3 pb-1 shrink-0">
+            <div class="w-10 h-1 rounded-full bg-gray-300 dark:bg-slate-700"></div>
+        </div>
+
+        <div class="flex items-center justify-between px-4 py-2 md:py-2.5 border-b border-gray-100 dark:border-slate-800 shrink-0">
+            <span class="text-sm font-bold text-gray-800 dark:text-white">All Modules</span>
+            <button id="mobile-sheet-close" type="button"
+                    class="h-8 w-8 md:h-8 md:w-8 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 dark:text-gray-400 touch-action-manipulation">
+                <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+        </div>
+
+        <div class="overflow-y-auto flex-1 p-4">
+            <div class="grid grid-cols-4 gap-3">
+                            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="mobile-sub-sheet"
+     class="md:hidden fixed inset-0 z-[80] pointer-events-none">
+
+    <div id="mobile-sub-backdrop"
+         class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300">
+    </div>
+
+    <div id="mobile-sub-panel"
+         class="absolute bottom-0 left-0 right-0 bg-white dark:bg-slate-900 rounded-t-2xl
+                translate-y-full transition-transform duration-300 ease-out
+                max-h-[70vh] flex flex-col shadow-2xl">
+
+        <div class="flex justify-center pt-3 pb-1 shrink-0">
+            <div class="w-10 h-1 rounded-full bg-gray-300 dark:bg-slate-700"></div>
+        </div>
+
+        <div class="flex items-center gap-3 px-4 py-2.5 border-b border-gray-100 dark:border-slate-800 shrink-0">
+            <div id="sub-sheet-icon"
+                 class="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shrink-0">
+                <i data-lucide="circle" class="h-4 w-4" id="sub-sheet-lucide"></i>
+            </div>
+            <span id="sub-sheet-title" class="text-sm font-bold text-gray-800 dark:text-white flex-1"></span>
+            <button id="mobile-sub-close" type="button"
+                    class="h-8 w-8 md:h-8 md:w-8 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 dark:text-gray-400 touch-action-manipulation">
+                <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+        </div>
+
+        <div id="sub-sheet-links" class="overflow-y-auto flex-1 py-2"></div>
+    </div>
+</div>
+
+
+
+
+<script>
+(function () {
+    /* ── elements ── */
+    const moreSheet    = document.getElementById('mobile-more-sheet');
+    const morePanel    = document.getElementById('mobile-sheet-panel');
+    const moreBackdrop = document.getElementById('mobile-sheet-backdrop');
+    const subSheet     = document.getElementById('mobile-sub-sheet');
+    const subPanel     = document.getElementById('mobile-sub-panel');
+    const subBackdrop  = document.getElementById('mobile-sub-backdrop');
+
+    function openSheet(sheet, panel, backdrop) {
+        sheet.classList.remove('pointer-events-none');
+        backdrop.classList.remove('opacity-0');
+        backdrop.classList.add('opacity-100');
+        panel.classList.remove('translate-y-full');
+        panel.classList.add('translate-y-0');
+        document.body.style.overflow = 'hidden';
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeSheet(sheet, panel, backdrop, cb) {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        panel.classList.remove('translate-y-0');
+        panel.classList.add('translate-y-full');
+        setTimeout(() => {
+            sheet.classList.add('pointer-events-none');
+            document.body.style.overflow = '';
+            if (cb) cb();
+        }, 300);
+    }
+
+    /* ── "More" button open ── */
+    const moreBtn = document.getElementById('mobile-more-btn');
+    if (moreBtn) {
+        moreBtn.addEventListener('click', () => openSheet(moreSheet, morePanel, moreBackdrop));
+    }
+
+    /* ── Close buttons & backdrops ── */
+    document.getElementById('mobile-sheet-close')?.addEventListener('click', () =>
+        closeSheet(moreSheet, morePanel, moreBackdrop)
+    );
+    moreBackdrop?.addEventListener('click', () =>
+        closeSheet(moreSheet, morePanel, moreBackdrop)
+    );
+    document.getElementById('mobile-sub-close')?.addEventListener('click', () =>
+        closeSheet(subSheet, subPanel, subBackdrop)
+    );
+    subBackdrop?.addEventListener('click', () =>
+        closeSheet(subSheet, subPanel, subBackdrop)
+    );
+
+    /* ── Build nav data map from JSON script tags ── */
+    const navDataMap = {};
+    document.querySelectorAll('script[data-mobile-nav-data]').forEach(el => {
+        try {
+            const d = JSON.parse(el.textContent);
+            if (d.title) navDataMap[d.title] = d;
+        } catch (e) {}
+    });
+
+    /* ── Open submenu sheet ── */
+    function openSubSheet(title) {
+        const data = navDataMap[title];
+        if (!data) return;
+
+        const iconEl  = document.getElementById('sub-sheet-lucide');
+        const titleEl = document.getElementById('sub-sheet-title');
+        if (iconEl)  iconEl.setAttribute('data-lucide', data.icon);
+        if (titleEl) titleEl.textContent = data.title;
+
+        const linksEl = document.getElementById('sub-sheet-links');
+        if (linksEl) {
+            linksEl.innerHTML = data.submenu.map(sub => `
+                <a href="${sub.href}"
+                   class="flex items-center gap-3 px-5 py-3.5 text-sm font-medium transition-colors border-b border-gray-50 last:border-0 dark:border-slate-800
+                          ${sub.active
+                              ? 'text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-900/20'
+                              : 'text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-slate-800'}">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${sub.active ? 'bg-blue-600 dark:bg-blue-400' : 'bg-gray-200 dark:bg-slate-600'}"></span>
+                    <span>${sub.title}</span>
+                    ${sub.active ? '<i data-lucide="check" class="h-3.5 w-3.5 ml-auto text-blue-600 dark:text-blue-400"></i>' : ''}
+                </a>
+            `).join('');
+        }
+
+        const moreOpen = !moreSheet.classList.contains('pointer-events-none');
+        if (moreOpen) {
+            closeSheet(moreSheet, morePanel, moreBackdrop, () => {
+                openSheet(subSheet, subPanel, subBackdrop);
+                if (window.lucide) window.lucide.createIcons();
+            });
+        } else {
+            openSheet(subSheet, subPanel, subBackdrop);
+            if (window.lucide) window.lucide.createIcons();
+        }
+    }
+
+    /* ── Delegate clicks for [data-mobile-sheet] ── */
+    document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-mobile-sheet]');
+        if (!trigger) return;
+        e.preventDefault();
+        openSubSheet(trigger.dataset.mobileSheet);
+    });
+
+    /* ── Swipe-down gesture to close ── */
+    [
+        { panel: morePanel, sheet: moreSheet, backdrop: moreBackdrop },
+        { panel: subPanel,  sheet: subSheet,  backdrop: subBackdrop  },
+    ].forEach(({ panel, sheet, backdrop }) => {
+        let startY = 0;
+        panel.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
+        panel.addEventListener('touchend',   e => {
+            if (e.changedTouches[0].clientY - startY > 80) closeSheet(sheet, panel, backdrop);
+        }, { passive: true });
+    });
+
+    if (window.lucide) window.lucide.createIcons();
+})();
+</script>
+<!-- DEBUG-VIEW ENDED 3 APPPATH\Views\layouts\mobile-nav.php -->
+
+    <script src="http://localhost:8080/assets/js/sidebar.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-qKJH9fQG6VYb1F1u6d6j8e3s5Yj1Z4r0X1z9a2b3c4d5e6f7g8h9i0j1k2l3m4n5" crossorigin="anonymous"></script>
+    <script>
+    // Profile dropdown
+    const profileBtn = document.querySelector('#profile-dropdown-btn');
+    const profileMenu = document.querySelector('#profile-dropdown-menu');
+    if(profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            profileMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => profileMenu.classList.add('hidden'));
+    }
+    </script>
+</body>
+</html>
+<!-- DEBUG-VIEW ENDED 4 APPPATH\Views\layouts\main.php -->
+
+<!-- DEBUG-VIEW ENDED 5 APPPATH\Views\sales\invoices\show.php -->

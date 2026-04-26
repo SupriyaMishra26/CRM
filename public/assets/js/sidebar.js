@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollContainer = document.getElementById('sidebar-scroll-container');
     const toggleUrl = sidebar.dataset.toggleUrl;
     const collapseToggleButtons = document.querySelectorAll('[data-sidebar-toggle]');
-    const mobileToggleButton = document.getElementById('mobile-sidebar-toggle');
 
     const applyCollapsedState = (collapsed) => {
         sidebar.dataset.collapsed = collapsed ? '1' : '0';
@@ -33,39 +32,24 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const persistCollapsedState = () => {
-        if (!toggleUrl) {
-            return;
-        }
-
+        if (!toggleUrl) return;
         fetch(toggleUrl, {
             method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-            },
-        }).catch(() => {
-            // Keep UI responsive even if persistence fails.
-        });
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        }).catch(() => {});
     };
 
     const scrollActiveItemIntoView = () => {
-        if (!scrollContainer) {
-            return;
-        }
-
+        if (!scrollContainer) return;
         const activeLink = scrollContainer.querySelector('a.active');
-        if (!activeLink) {
-            return;
-        }
-
+        if (!activeLink) return;
         requestAnimationFrame(() => {
             const containerRect = scrollContainer.getBoundingClientRect();
             const linkRect = activeLink.getBoundingClientRect();
             const isVisible = linkRect.top >= containerRect.top && linkRect.bottom <= containerRect.bottom;
-
             if (!isVisible) {
-                const scrollTop = activeLink.offsetTop - scrollContainer.offsetTop - 40;
                 scrollContainer.scrollTo({
-                    top: Math.max(0, scrollTop),
+                    top: Math.max(0, activeLink.offsetTop - scrollContainer.offsetTop - 40),
                     behavior: 'smooth',
                 });
             }
@@ -76,9 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const wrapper = button.closest('[data-sidebar-module]');
         const submenu = wrapper?.querySelector('.submenu-container');
         const chevron = button.querySelector('[data-sidebar-chevron]');
-        if (!submenu) {
-            return;
-        }
+        if (!submenu) return;
 
         const isOpen = submenu.classList.contains('max-h-[500px]');
         submenu.classList.toggle('max-h-[500px]', !isOpen);
@@ -86,30 +68,18 @@ document.addEventListener('DOMContentLoaded', () => {
         submenu.classList.toggle('max-h-0', isOpen);
         submenu.classList.toggle('opacity-0', isOpen);
         button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-
-        if (chevron) {
-            chevron.classList.toggle('rotate-90', !isOpen);
-        }
-
+        if (chevron) chevron.classList.toggle('rotate-90', !isOpen);
         setTimeout(scrollActiveItemIntoView, 250);
     };
 
+    /* Desktop collapse toggle */
     collapseToggleButtons.forEach((button) => {
         button.addEventListener('click', () => {
             const collapsed = sidebar.dataset.collapsed === '1';
-            const next = !collapsed;
-            applyCollapsedState(next);
+            applyCollapsedState(!collapsed);
             persistCollapsedState();
         });
     });
-
-    if (mobileToggleButton) {
-        mobileToggleButton.addEventListener('click', () => {
-            const isHidden = sidebar.classList.contains('-translate-x-full');
-            sidebar.classList.toggle('-translate-x-full', !isHidden);
-            sidebar.classList.toggle('translate-x-0', isHidden);
-        });
-    }
 
     sidebar.querySelectorAll('[data-module-toggle]').forEach((button) => {
         button.addEventListener('click', (event) => {
@@ -121,7 +91,5 @@ document.addEventListener('DOMContentLoaded', () => {
     applyCollapsedState(sidebar.dataset.collapsed === '1');
     setTimeout(scrollActiveItemIntoView, 120);
 
-    if (window.lucide) {
-        window.lucide.createIcons();
-    }
+    if (window.lucide) window.lucide.createIcons();
 });

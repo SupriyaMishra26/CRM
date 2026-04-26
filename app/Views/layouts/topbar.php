@@ -1,11 +1,18 @@
 <header class="h-14 border-b border-gray-100 flex items-center justify-between px-4 md:px-8 bg-white sticky top-0 z-30 dark:bg-slate-900 dark:border-slate-800 dark:text-white">
-    <div class="flex items-center gap-3 flex-1">
-        <!-- Mobile Toggle -->
-        <button id="mobile-sidebar-toggle" class="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-slate-800">
-            <i data-lucide="menu" class="h-5 w-5"></i>
+    <div class="flex items-center gap-2 flex-1">
+        <!-- Mobile: sidebar toggle + search -->
+        <button
+            class="md:hidden flex items-center justify-center h-9 w-9 rounded-lg hover:bg-gray-50 text-gray-500 dark:text-gray-400 dark:hover:bg-slate-800"
+            data-mobile-sidebar-toggle
+            aria-label="Open menu"
+        >
+            <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+        <button class="md:hidden flex items-center justify-center h-9 w-9 rounded-lg hover:bg-gray-50 text-gray-500 dark:text-gray-400 dark:hover:bg-slate-800">
+            <i data-lucide="search" class="h-4 w-4"></i>
         </button>
 
-        <!-- Search -->
+        <!-- Search — desktop only -->
         <div class="relative w-full max-w-md hidden md:block">
             <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"></i>
             <input type="text" placeholder="Search inventory, tickets, customers…" 
